@@ -29,6 +29,10 @@ PYTHONPATH=. python3 kaiyang/examples/guard_loop_demo.py
 PYTHONPATH=. python3 kaiyang/tests/test_kaiyang.py
 ```
 
+## 交付模板全套（`deliver/`，2026-12-01 提案并入）
+
+面向真实交付场景的部署与培训材料：`DEPLOYMENT.md` 部署手册、`TRAINING.md` 培训手册，及 embodied/expense/support 三类场景的配置模板与规则样例（`templates/`）。配合本仓守护自愈闭环使用，也可独立取用。
+
 ## 与总仓的关系
 
 - 开阳仓从总仓取算子能力，成果向总仓归（九星拱卫总仓）；
