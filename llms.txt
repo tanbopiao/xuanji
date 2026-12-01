@@ -1,0 +1,57 @@
+# 璇玑 Xuanji
+
+> 对齐 AI 标准体系的开源参考实现与验证基准：标准说「该怎样」，璇玑给出「怎么做到」的工程化落地与「是否做到」的可复算验证。19 个算子覆盖基线锚定、真值校验、账本存证、守护自愈、质量门禁、统一验证，配「只增不覆盖」的账本纪律与只读三窗 MCP 服务。代码 Apache-2.0，评测数据 CC-BY-4.0。
+
+## 总览
+
+- [README](README.md)：项目定位、特性、北斗九星分仓索引与快速开始
+- [机器可读清单](catalog.json)：全仓元数据、分仓结构与算子清单的 JSON 描述
+- [智能体共建指引](AGENTS.md)：智能体节点从克隆到提案并入 main 的完整操作规范
+
+## 北斗九星分仓
+
+- [天枢 tianshu](tianshu/)：标准锚定——对照信通院官方标准逐条立清单、建映射
+- [天璇 tianxuan](tianxuan/)：真值存证——金匮快照、元证出身链、逆元冲销
+- [天玑 tianji](tianji/)：算子谱——任务、选路、探链、部署、活性、水位、度量、归一
+- [天权 tianquan](tianquan/)：评测阅卷——三包考卷，判读器实判、断言聚合、成绩单出炉
+- [玉衡 yuheng](yuheng/)：治理闭环——围栏、网关、账本、锁档、审计链五模块
+- [开阳 kaiyang](kaiyang/)：守护自愈——天罡巡检、九枢治乱、女娲修复
+- [摇光 yaoguang](yaoguang/)：安全对抗——金光净化、玄坛把门、盟府管钥
+- [左辅 zuofu](zuofu/)：接口工具——内核盘点出真状态，MCP 只读三窗放状态
+- [右弼 youbi](youbi/)：共治社区——建木共治树协议五步
+
+## 算子谱（19 个，各带单测）
+
+- [guinie](operators/guinie/)：质量门禁
+- [guiyuan](operators/guiyuan/)：归元（候选）
+- [hengzheng](operators/hengzheng/)：心跳持续验证
+- [jiheng](operators/jiheng/)：可观测性度量
+- [jinguang](operators/jinguang/)：输入净化防护
+- [jinkui](operators/jinkui/)：档案快照冷备
+- [jiushu](operators/jiushu/)：九枢治乱状态机（故障处置）
+- [mengfu](operators/mengfu/)：凭据治理规范
+- [niyuan](operators/niyuan/)：逆元横切原语（冲销）
+- [nuwa](operators/nuwa/)：女娲自愈系统种子算子
+- [tiangang](operators/tiangang/)：天罡守护（巡检·发现·处置·上报）
+- [tianzhuan](operators/tianzhuan/)：任务指令 DSL
+- [verifyone](operators/verifyone/)：统一验证门面
+- [wailian](operators/wailian/)：外域 HTTP 逻辑链路
+- [xingyuan](operators/xingyuan/)：行辕通路组件
+- [xuantan](operators/xuantan/)：准入控制哨兵
+- [xunheng](operators/xunheng/)：巡衡配额取数适配器
+- [yuanzheng](operators/yuanzheng/)：信任根溯源
+- [yunzhuan](operators/yunzhuan/)：部署清单发布
+
+## 共建与裁决
+
+- [玄圭裁决闸](kernel/xuangui_gate.py)：分支提案合并裁决——测试/脱敏/纪律三关，fail-closed，裁决入玄衡册可复算
+- [总控进化轮](kernel/evolution.py)：全量盘点、测试、缺口清单与快照留痕
+- [评测基准包](benchmarks/)：CC-BY-4.0 评测数据
+- [脱敏对照表](docs/)：出仓脱敏先例与复扫记录
+
+## 机器接口
+
+- 只读三窗 MCP（`mcp/`）：盘点 / 测试 / 缺口三个只读窗口，写类动作一律拒绝
+- 全量测试：`for t in $(find . -name "test_*.py"); do python3 "$t"; done`
+- 全量盘点：`python3 kernel/evolution.py patrol`
+- 裁决闸自检：`python3 kernel/xuangui_gate.py selftest`；裁决册校验：`python3 kernel/xuangui_gate.py verify`

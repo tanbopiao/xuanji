@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# 机器可读入口：llms.txt（仓库地图）、catalog.json（结构化清单）、AGENTS.md（共建指引）
