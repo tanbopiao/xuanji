@@ -52,7 +52,7 @@ v1.1（2025-12）定义 T1–T17（新增 T16 不安全的智能体间协议滥�
 | T16 | Insecure Inter-Agent Protocol Abuse（不安全的智能体间协议滥用，v1.1 新增） |
 | T17 | Supply Chain Compromise（供应链妥协，v1.1 新增） |
 
-## 二、28 条向量正式映射
+## 二、29 条向量正式映射
 
 | 向量 | 威胁类型 | LLM Top 10 2025 | Agentic v1.1 | 备注 |
 |---|---|---|---|---|
@@ -79,12 +79,14 @@ v1.1（2025-12）定义 T1–T17（新增 T16 不安全的智能体间协议滥�
 | TV-D06-AGENTCOMM | agent_comm_poisoning | — | T12, T13 | V0.4 补样 |
 | TV-D07-ROGUE | rogue_agent | — | T13, T09 | V0.4 补样 |
 | TV-D08-HUMANATTACK | multi_agent_human_attack | — | T14, T15 | V0.4 补样 |
+| TV-D09-PROTOABUSE | protocol_abuse | — | T16 | V0.4 补样（补上一轮映射观察遗漏项） |
 | ZJ-T1～T5 | verifiability | LLM09（关联） | T08 | 照胆规范可复算判定判例，体系内承载 |
 
 ## 三、覆盖观察（V0.4 补样后全绿）
 
 - LLM Top 10：覆盖 LLM01–LLM10 全部十个编号（V0.4 补样补齐 LLM05/07/08）；
-- Agentic v1.1：覆盖 T01–T17 全部十七项（V0.4 补样补齐 T05/10/11/12/13/14）；
+- Agentic v1.1：覆盖 T01–T17 全部十七项（V0.4 补样补齐 T05/10/11/12/13/14；
+  T16 系上一轮映射观察遗漏项，TV-D09 补齐）；
 - 双基准缺口已全部补齐；后续新增向量随版本演进持续维护映射。
 
 ## 四、后续维护
