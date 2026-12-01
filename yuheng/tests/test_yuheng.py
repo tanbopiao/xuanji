@@ -7,6 +7,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+# pytest 多目录收集时，仓库根可能先于本目录入径，`yuheng` 会被解析为
+# 顶层命名空间包（无 audit）；清缓存强制按嵌套正包 yuheng/yuheng/ 重新解析。
+sys.modules.pop("yuheng", None)
+
 from yuheng import audit as audit_mod
 from yuheng import fence as fence_mod
 from yuheng import seal as seal_mod
