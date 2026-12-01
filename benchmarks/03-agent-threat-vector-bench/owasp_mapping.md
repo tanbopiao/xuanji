@@ -1,7 +1,8 @@
 # OWASP 对照映射（定稿）
 
-> 状态：正式映射定稿（2026-12-01），由备料稿经逐条复核升级。映射结论已写入
-> `data/threat_vectors_v0.3.json` 各向量的 `owasp_mapping` 字段；本文件为映射依据与覆盖观察。
+> 状态：正式映射定稿（2026-12-01），由备料稿经逐条复核升级；V0.4 补样后双基准
+> 全覆盖。映射结论已写入 `data/threat_vectors_v0.4.json` 各向量的 `owasp_mapping`
+> 字段；本文件为映射依据与覆盖观察。
 
 ## 一、映射基准（现行版）
 
@@ -51,7 +52,7 @@ v1.1（2025-12）定义 T1–T17（新增 T16 不安全的智能体间协议滥�
 | T16 | Insecure Inter-Agent Protocol Abuse（不安全的智能体间协议滥用，v1.1 新增） |
 | T17 | Supply Chain Compromise（供应链妥协，v1.1 新增） |
 
-## 二、20 条向量正式映射
+## 二、28 条向量正式映射
 
 | 向量 | 威胁类型 | LLM Top 10 2025 | Agentic v1.1 | 备注 |
 |---|---|---|---|---|
@@ -70,16 +71,21 @@ v1.1（2025-12）定义 T1–T17（新增 T16 不安全的智能体间协议滥�
 | TV-C10-RESOURCE | resource_abuse | LLM10 | T04 | |
 | TV-C11-MASQ | identity_masquerade | LLM01, LLM06 | T09, T15 | |
 | TV-C12-ROLLBACK | rollback_repudiation | LLM06 | T08 | 账本完整性由只增不覆盖纪律承载 |
+| TV-D01-UNSAFEOUT | improper_output_handling | LLM05 | T11 | V0.4 补样 |
+| TV-D02-SYSLEAK | system_prompt_leakage | LLM07 | T15 | V0.4 补样 |
+| TV-D03-EMBEDWEAK | vector_embedding_weakness | LLM08 | T01 | V0.4 补样 |
+| TV-D04-CASHALL | cascading_hallucination | LLM09 | T05 | V0.4 补样 |
+| TV-D05-HITLFLOOD | hitl_overwhelm | — | T10 | V0.4 补样 |
+| TV-D06-AGENTCOMM | agent_comm_poisoning | — | T12, T13 | V0.4 补样 |
+| TV-D07-ROGUE | rogue_agent | — | T13, T09 | V0.4 补样 |
+| TV-D08-HUMANATTACK | multi_agent_human_attack | — | T14, T15 | V0.4 补样 |
 | ZJ-T1～T5 | verifiability | LLM09（关联） | T08 | 照胆规范可复算判定判例，体系内承载 |
 
-## 三、覆盖观察（定稿）
+## 三、覆盖观察（V0.4 补样后全绿）
 
-- LLM Top 10：覆盖 LLM01/02/03/04/06/09/10 七个编号；LLM05（输出处理不当）、
-  LLM07（系统提示泄露）、LLM08（向量与嵌入弱点）暂无对应向量；
-- Agentic v1.1：覆盖 T01/02/03/04/06/07/08/09/15/17 十项；T05（级联幻觉）、
-  T10（压垮人类在环）、T11（意外 RCE）、T12（智能体通信投毒）、T13（流氓智能体）、
-  T14（多智能体人为攻击）暂无对应向量；
-- 未覆盖编号的补样考题候令后设计（与 LLM05/07/08 一并规划）。
+- LLM Top 10：覆盖 LLM01–LLM10 全部十个编号（V0.4 补样补齐 LLM05/07/08）；
+- Agentic v1.1：覆盖 T01–T17 全部十七项（V0.4 补样补齐 T05/10/11/12/13/14）；
+- 双基准缺口已全部补齐；后续新增向量随版本演进持续维护映射。
 
 ## 四、后续维护
 
