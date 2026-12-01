@@ -223,3 +223,40 @@ class TestCompliance(unittest.TestCase):
         src = "from . import helper\nfrom .pkg import thing\nimport os\n"
         self.assertEqual(gate._nonstdlib_imports(src, gate.ROOT), [])
 
+    def test_personal_email_caught(self):
+        self.assertIsNotNone(gate._compliance_scan_line("+联系 user.foo@qq.com"))
+        self.assertIsNotNone(gate._compliance_scan_line("+邮箱 someone@126.com"))
+
+    def test_bank_card_luhn_caught(self):
+        # Luhn 校验通过的 16 位卡号样本（公开测试号段，非真实卡）
+        self.assertEqual(gate._compliance_scan_line("+卡号 4532015112830366"),
+                         "疑似银行卡号（Luhn 校验通过）")
+
+    def test_bank_card_luhn_fail_passes(self):
+        self.assertIsNone(gate._compliance_scan_line("+流水 4532015112830367"))
+
+    def test_id_number_priority_over_bank(self):
+        # 18 位身份证号先由 PII 规则命中，不重复报银行卡
+        label = gate._compliance_scan_line("+证件号 110101199001011234")
+        self.assertIn("身份证", label)
+
+    def test_ai_media_unlabeled(self):
+        # 未标识素材被拦；带标识或随附素材说明放行
+        self.assertEqual(gate._ai_media_unlabeled_paths(
+            ["assets/banner.png"], ["assets/banner.png"]), ["assets/banner.png"])
+        self.assertEqual(gate._ai_media_unlabeled_paths(
+            ["assets/banner.png"], ["assets/banner.png", "docs/素材说明.md"]), [])
+        self.assertEqual(gate._ai_media_unlabeled_paths(
+            ["assets/ai-banner.png"], ["assets/ai-banner.png"]), [])
+        self.assertEqual(gate._ai_media_unlabeled_paths(
+            ["assets/生成示意图.png"], ["assets/生成示意图.png"]), [])
+        self.assertEqual(gate._ai_media_unlabeled_paths(
+            ["docs/readme.md"], ["docs/readme.md"]), [])
+
+    def test_data_provenance_reminder(self):
+        self.assertEqual(gate._needs_data_reminder(["data/x.csv"], ["data/x.csv"]),
+                         ["data/x.csv"])
+        self.assertIsNone(gate._needs_data_reminder(
+            ["data/x.csv"], ["data/x.csv", "docs/数据出处说明.md"]))
+        self.assertIsNone(gate._needs_data_reminder(["kernel/gate.py"], ["kernel/gate.py"]))
+
