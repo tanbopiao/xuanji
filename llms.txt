@@ -1,6 +1,7 @@
 # 璇玑 Xuanji
 
-> 对齐 AI 标准体系的开源参考实现与验证基准：标准说「该怎样」，璇玑给出「怎么做到」的工程化落地与「是否做到」的可复算验证。19 个算子覆盖基线锚定、真值校验、账本存证、守护自愈、质量门禁、统一验证，配「只增不覆盖」的账本纪律与只读三窗 MCP 服务。代码 Apache-2.0，评测数据 CC-BY-4.0。
+> 对齐 AI 标准体系的开源参考实现与验证基准：标准说「该怎样」，璇玑给出「怎么做到」的工程化落地与「是否做到」的可复算验证。28 个算子覆盖基线锚定、真值校验、账本存证、守护自愈、质量门禁、统一验证，配「只增不覆盖」的账本纪律与只读三窗 MCP 服务。代码 Apache-2.0，评测数据 CC-BY-4.0。
+> 对齐 AI 标准体系的开源参考实现与验证基准：标准说「该怎样」，璇玑给出「怎么做到」的工程化落地与「是否做到」的可复算验证。28 个算子覆盖基线锚定、真值校验、账本存证、守护自愈、质量门禁、统一验证，配「只增不覆盖」的账本纪律与只读三窗 MCP 服务。代码 Apache-2.0，评测数据 CC-BY-4.0。
 
 ## 总览
 
@@ -20,7 +21,7 @@
 - [左辅 zuofu](zuofu/)：接口工具——内核盘点出真状态，MCP 只读三窗放状态
 - [右弼 youbi](youbi/)：共治社区——建木共治树协议五步
 
-## 算子谱（19 个，各带单测）
+## 算子谱（23 个，各带单测）
 
 - [guinie](operators/guinie/)：质量门禁
 - [guiyuan](operators/guiyuan/)：归元（候选）
@@ -41,6 +42,15 @@
 - [xunheng](operators/xunheng/)：巡衡配额取数适配器
 - [yuanzheng](operators/yuanzheng/)：信任根溯源
 - [yunzhuan](operators/yunzhuan/)：部署清单发布
+- [quchong](operators/quchong/)：哈希指纹去重分桶
+- [fenlei](operators/fenlei/)：真值记录分类分级
+- [yizhi](operators/yizhi/)：契约索引一致性校验
+- [duizhang](operators/duizhang/)：清单对账（新增/删除/变更）
+- [piaoyi](operators/piaoyi/)：漂移度量与公理校验
+- [fanjian](operators/fanjian/)：出口脱敏镜像护盾
+- [paihang](operators/paihang/)：提案分级队列
+- [guoyin](operators/guoyin/)：因果锚点补桩
+- [xiaolv](operators/xiaolv/)：适应度 Φ 回测
 
 ## 共建与裁决
 

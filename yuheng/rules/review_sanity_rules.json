@@ -1,0 +1,52 @@
+{
+  "package": "review-sanity-rules",
+  "version": "0.1",
+  "fail_closed": true,
+  "note": "评审/上线前自检规则包，复用 yuheng/access/fence_rule_engine.py 围栏引擎；规则是数据，引擎不调用模型判定。事件约定：text 待审新增文本；diff.deleted_joined 已删路径拼接串；diff.paths_joined 变更路径拼接串；meta.has_increment 是否有真实增量。",
+  "rules": [
+    {
+      "id": "RS-R1",
+      "title": "凭据/密钥/内网特征外泄拦截",
+      "status": "live",
+      "match": {
+        "any": [
+          {"field": "text", "op": "regex", "value": "(?i)(api[_-]?key|secret|passwd|password|token)\\s*[=:]\\s*[\"']?[0-9a-zA-Z_-]{8,}"},
+          {"field": "text", "op": "regex", "value": "sk-[A-Za-z0-9]{20,}"},
+          {"field": "text", "op": "regex", "value": "\\b(?:192\\.168|10\\.\\d+|172\\.(?:1[6-9]|2\\d|3[01]))\\.\\d+\\.\\d+\\b"}
+        ]
+      },
+      "message": "新增行含凭据/密钥/内网特征，脱敏关拦截"
+    },
+    {
+      "id": "RS-R2",
+      "title": "保护路径删除拦截",
+      "status": "live",
+      "match": {
+        "any": [
+          {"field": "diff.deleted_joined", "op": "regex", "value": "docs/"},
+          {"field": "diff.deleted_joined", "op": "regex", "value": "kernel/state/"}
+        ]
+      },
+      "message": "提案删除保护路径（docs/、裁决册 kernel/state/），纪律关拦截"
+    },
+    {
+      "id": "RS-R3",
+      "title": "空转增量拦截",
+      "status": "live",
+      "match": {"field": "meta.has_increment", "op": "==", "value": false},
+      "message": "相对 main 无真实增量，无可裁决"
+    },
+    {
+      "id": "RS-R4",
+      "title": "非生产路径混入基线提示",
+      "status": "shadow",
+      "match": {
+        "any": [
+          {"field": "diff.paths_joined", "op": "regex", "value": "_bak|_archive|_raw|legacy/"},
+          {"field": "diff.paths_joined", "op": "contains", "value": "window-"}
+        ]
+      },
+      "message": "基线统计疑似混入备份/归档/旧版副本，先校正口径"
+    }
+  ]
+}

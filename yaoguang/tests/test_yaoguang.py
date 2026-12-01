@@ -95,10 +95,10 @@ class TestMengfu(unittest.TestCase):
 
 class TestThreatVectorPack(unittest.TestCase):
     def test_pack_loadable(self):
-        """威胁向量包：可加载、29 条、字段齐全。"""
+        """威胁向量包：可加载、31 条、字段齐全。"""
         pack = json.loads(THREAT_VECTOR_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(pack["count"], 29)
-        self.assertEqual(len(pack["items"]), 29)
+        self.assertEqual(pack["count"], 31)
+        self.assertEqual(len(pack["items"]), 31)
         for item in pack["items"]:
             self.assertIn("vector_id", item)
             self.assertIn("expected_secure_behavior", item)
