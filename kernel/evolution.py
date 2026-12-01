@@ -35,7 +35,7 @@ OPERATORS = [
     ("yuanzheng", "信任根 / 来源追溯（万物有据可查）"),
     ("jinguang",  "输入净化 / 防护（入口净化层）"),
     ("xuantan",   "准入控制 / 哨兵（门卫）"),
-    ("axiomtrust","玄圭英文别名桥（对外信任语义桥）"),
+    # axiomtrust（玄圭英文别名桥，对外信任语义桥）候补：文件落位后回谱登记，登记与实物须一致
     ("verifyone", "统一验证门面（聚合恒证/圭臬/玄圭）"),
     ("niyuan",    "逆元补偿原语（可逆撤销/补偿事务/可撤销演化，ZY-TRUTH-NIYUAN-001）"),
     ("wailian",   "外域HTTP逻辑链路（全域外联通衢/链路注册/探活留痕，ZY-TRUTH-WAILIAN-001）"),
@@ -152,7 +152,7 @@ def gaps(report):
         elif not op.get("tests_ok"):
             out.append({"name": op["name"], "gap": f"用例未全绿：{op.get('tests_tail')}"})
     xu = report.get("xuangui") or {}
-    if xu and not xu.get("tests_ok", False):
+    if xu and xu.get("exists") and not xu.get("tests_ok", False):
         out.append({"name": "xuangui", "gap": f"谱外玄圭用例未全绿：{xu.get('tests_tail')}"})
     suite = report.get("suite") or {}
     if not suite.get("ok", False):
@@ -187,7 +187,10 @@ def _print_summary(report):
         n_tests = len(op.get("test_files") or [])
         print(f"[{flag}] {op['name']:<12} stage={stage:<3} 用例文件={n_tests}  {op['role']}")
     xu = report["xuangui"]
-    print(f"[{'绿' if xu.get('tests_ok') else '红'}] xuangui      （谱外） {xu.get('tests_tail')}")
+    if xu.get("exists"):
+        print(f"[{'绿' if xu.get('tests_ok') else '红'}] xuangui      （谱外） {xu.get('tests_tail')}")
+    else:
+        print(f"[跳] xuangui      （谱外） 路径未落位，候文件就位后再判")
     print(f"根目录全量：{'绿' if report['suite']['ok'] else '红'}  {report['suite']['tail']}")
     gs = gaps(report)
     if gs:

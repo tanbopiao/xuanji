@@ -34,7 +34,7 @@ def _fake_report():
              "import_ok": True, "import_note": None, "describe": {"stage": "m1"},
              "tests_ok": True},
         ],
-        "xuangui": {"tests_ok": False, "tests_tail": "1 failed"},
+        "xuangui": {"exists": True, "tests_ok": False, "tests_tail": "1 failed"},
         "suite": {"ok": False, "tail": "collect error"},
     }
 
@@ -63,6 +63,13 @@ class TestGapsDerivation(unittest.TestCase):
         report["xuangui"]["tests_ok"] = True
         report["suite"]["ok"] = True
         self.assertEqual(evolution.gaps(report), [])
+
+    def test_xuangui_absent_no_gap(self):
+        """缺口推导：谱外路径未落位时跳过，不记缺口（整改 20261201）。"""
+        report = _fake_report()
+        report["xuangui"] = {"exists": False, "tests_ok": False, "tests_tail": None}
+        gs = evolution.gaps(report)
+        self.assertFalse(any(g["name"] == "xuangui" for g in gs))
 
 
 class TestMcpReadOnly(unittest.TestCase):

@@ -12,7 +12,7 @@ SHA256+Merkle 链确权、审计失败即拒写）。本闸把同一纪律接到
 三关（任一不过即 FAIL）：
   ① 测试关：全仓测试全绿（pytest）；
   ② 脱敏关：新增行无凭据/密钥/内网特征（规则表可扩）；
-  ③ 纪律关：不删保护路径（docs/、ledger/），且相对 main 有真实增量。
+  ③ 纪律关：不删保护路径（docs/、裁决册 kernel/state/），且相对 main 有真实增量。
 
 生长纪律：本地生长自由；推送远端需维护者发令。
 用法：
@@ -33,7 +33,7 @@ __version__ = "1.0"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER_PATH = os.path.join(ROOT, "kernel", "state", "xuangui_ledger.jsonl")
-PROTECTED_PREFIXES = ("docs/", "ledger/")
+PROTECTED_PREFIXES = ("docs/", "kernel/state/")
 
 # 脱敏规则表（命中即拒；按需扩充）
 SANITIZE_PATTERNS = [
