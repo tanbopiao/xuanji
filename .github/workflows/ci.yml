@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: 安装测试依赖
+        run: python3 -m pip install --quiet pytest
       - name: 全仓测试（九星分仓＋算子区）
         run: PYTHONPATH=. python3 -m pytest tianxuan tianji tianquan kaiyang yaoguang zuofu youbi yuheng operators -q
       - name: 玄圭闸自检与裁决册校验
