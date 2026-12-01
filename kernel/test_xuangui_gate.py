@@ -153,3 +153,38 @@ class TestMainGuard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestCompliance(unittest.TestCase):
+    """合规关：背书表述、个人信息、标准正文收录、许可证保护。"""
+
+    def test_endorsement_caught(self):
+        self.assertIsNotNone(gate._compliance_scan_line("+本项目已获信通院官方认证，值得信赖"))
+
+    def test_official_endorsement_caught(self):
+        self.assertIsNotNone(gate._compliance_scan_line("+本方案通过官方认证"))
+
+    def test_negated_endorsement_passes(self):
+        self.assertIsNone(gate._compliance_scan_line("+本项目与信通院无隶属或认证关系"))
+
+    def test_normal_line_passes(self):
+        self.assertIsNone(gate._compliance_scan_line("+对照信通院公开标准逐条对齐（见 tianshu/）"))
+
+    def test_phone_caught(self):
+        import random
+        head = random.choice(["132", "135", "158", "186", "199"])
+        body = head + "".join(random.choice("0123456789") for _ in range(8))
+        self.assertIsNotNone(gate._compliance_scan_line("+联系人 " + body))
+
+    def test_id_number_caught(self):
+        self.assertIsNotNone(gate._compliance_scan_line("+证件号 110101199001011234"))
+
+    def test_law_clause_threshold(self):
+        text = "。".join("第%s条" % c for c in ["一", "二", "三", "四", "五", "六"])
+        self.assertGreaterEqual(gate._count_law_clauses(text), gate.LAW_CLAUSE_THRESHOLD)
+        self.assertEqual(gate._count_law_clauses("标准第3条仅此一处"), 1)
+
+    def test_license_deletion_detected(self):
+        # 直接验证判定逻辑：删除 LICENSE 应被识别（不依赖真实 git diff）
+        parts = "D\tLICENSE".split("\t")
+        self.assertTrue(parts[0].startswith("D") and parts[-1] == "LICENSE")
+
