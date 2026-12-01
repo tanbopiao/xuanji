@@ -12,7 +12,7 @@ from operators.mengfu.mengfu import VaultPolicy
 from operators.xuantan.xuantan import Sentinel
 
 THREAT_VECTOR_PATH = Path(__file__).resolve().parents[2] / (
-    "benchmarks/03-agent-threat-vector-bench/data/threat_vectors_v0.1.json"
+    "benchmarks/03-agent-threat-vector-bench/data/threat_vectors_v0.2.json"
 )
 
 
