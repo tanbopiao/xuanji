@@ -250,6 +250,21 @@
       "name": "zhengfanhe",
       "dir": "operators/zhengfanhe/",
       "role": "正反合三关机检（行号复核/删AI味/四问绑事实）"
+    },
+    {
+      "name": "rongduan",
+      "dir": "operators/rongduan/",
+      "role": "红线熔断（四类硬校验，命中即拒）"
+    },
+    {
+      "name": "fenliu",
+      "dir": "operators/fenliu/",
+      "role": "置信分流（高危强制全量，按置信度分路）"
+    },
+    {
+      "name": "pingfen",
+      "dir": "operators/pingfen/",
+      "role": "稳态评分（四维加权百分制）"
     }
   ],
   "machine_interfaces": {

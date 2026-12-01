@@ -51,6 +51,9 @@
 - [paihang](operators/paihang/)：提案分级队列
 - [guoyin](operators/guoyin/)：因果锚点补桩
 - [xiaolv](operators/xiaolv/)：适应度 Φ 回测
+- [rongduan](operators/rongduan/)：红线熔断（四类硬校验，命中即拒）
+- [fenliu](operators/fenliu/)：置信分流（高危强制全量，按置信度分路）
+- [pingfen](operators/pingfen/)：稳态评分（四维加权百分制）
 
 ## 共建与裁决
 
