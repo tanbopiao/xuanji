@@ -110,5 +110,13 @@
   "yuheng",
   "yuzhang",
   "zhouxing"
- ]
+ ],
+ "works_platforms": [
+  "github.com/tanbopiao",
+  "atomgit.com/zongyuangen",
+  "gitee.com/huodou-cloud-intelligence-aios",
+  "modelscope.cn/zongyuanroot"
+ ],
+ "works_batch3_date": "2026-12-01",
+ "works_batch3_note": "批3：26作品仓×AtomGit/Gitee/魔搭三阵地打作品锚（README锚段+llms.txt），78/78零错误；GitHub端为批2。四阵地作品锚齐。"
 }
