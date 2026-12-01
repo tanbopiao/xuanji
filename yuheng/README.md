@@ -38,6 +38,25 @@
 
 零依赖、十分钟可跑通。
 
+## 准入与授权层（`access/`，2026-12-01 提案）
+
+行为管控总纲的准入段：谁在说话、凭什么放行、红线在哪里。
+
+| 模块 | 一句话 | 对位问题 |
+|---|---|---|
+| `identity_gate` 身份闸 | 注册即登记、挑战-应答握手（nonce 单次有效，防重放）、权限即清单、吊销即生效 | 谁在说话？ |
+| `registry_gate` 注册编排闸 | 注册即登记、编排即校验 | 谁有资格进管线？ |
+| `fence_rule_engine` 围栏规则引擎 | 规则是数据：live 命中拦截、shadow 只记不拦，装配期预编译 | 什么能自动做？ |
+
+对位标准：AIIA《智能体行为可控技术要求》「任务授权与权限校验」「异常行为监测与阻断」的围栏段（对位研究/预落地，见 `../tianshu/mapping.md`）。
+
+```bash
+cd yuheng/access
+python3 identity_gate.py selftest
+python3 registry_gate.py selftest
+python3 fence_rule_engine.py selftest
+```
+
 ## 60 秒跑通
 
 ```bash
