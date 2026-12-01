@@ -12,6 +12,7 @@
 |---|---|
 | GitHub | <https://github.com/tanbopiao/xuanji> |
 | 鲸智社区（中国信通院） | <https://aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji> |
+| 运营方官网（元枢·智能体生态社区） | <https://huodouai.com> |
 
 > 本仓双阵地同源同纪、定时互同步：**鲸智社区为紫薇天心（正源，元法则第二十四条），GitHub 为工程化落地镜像**；一切裁决统一入仓、以天心为正本。两端 README 均互指对方，任何只出现于单一阵地、且无对方锚点的「璇玑总仓」均非本仓。
 
