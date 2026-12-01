@@ -6,18 +6,19 @@
 
 体系出处：玄圭是归壤八大构件之一——全域锁档写入自治内核（四类写入钩子全拦截、
 SHA256+Merkle 链确权、审计失败即拒写）。本闸把同一纪律接到璇玑总仓的分支合并上：
-提案分支先过四关，裁决通过即自动并入 main；裁决记录入玄衡册（只读追加、链式
+提案分支先过五关，裁决通过即自动并入 main；裁决记录入玄衡册（只读追加、链式
 哈希、可独立校验），入册失败即拒合并（fail-closed）。
 
-四关（任一不过即 FAIL）：
+五关（任一不过即 FAIL）：
   ① 测试关：全仓测试全绿（pytest，含九星分仓与算子区）；
   ② 脱敏关：新增行无凭据/密钥/内网特征（规则表可扩）；
   ③ 纪律关：不删保护路径（docs/、裁决册 kernel/state/），且相对 main 有真实增量；
   ④ 关检关：提案中的评测报告过透明度标尺机检（S1–S7）、评审关检记录过正反合
      三关机检——方法学算子反哺闸门，机器替人盯纪律（无匹配记录则跳过）；
   ⑤ 合规关（2026-12-01 合规评审反哺闸门）：新增行无机构背书表述与真实个人
-     信息，标准清单不收录正文全文，许可证不删——「话出不出门」的合规纪律
-     接进合并裁决。
+     信息，标准清单不收录正文全文，许可证不删；新增文件不得为密钥类型
+     （.pem/.key/.env 等），新增 Python 文件仅依赖标准库与仓库内部模块
+     ——「话出不出门」的合规纪律接进合并裁决。
 
 生长纪律：本地生长自由；推送远端需维护者发令。
 用法：
@@ -34,7 +35,7 @@ import subprocess
 import sys
 import time
 
-__version__ = "1.2"
+__version__ = "1.3"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER_PATH = os.path.join(ROOT, "kernel", "state", "xuangui_ledger.jsonl")
@@ -49,8 +50,11 @@ SANITIZE_PATTERNS = [
 ]
 
 # 合规关规则表（合规评审反哺闸门，2026-12-01；命中即拒，按需扩充）
+# 背书表述：机构名单 × 认可动词；间隙字符类排除「无」等否定语境，避免「与信通院无认证关系」误报
 ENDORSEMENT_PATTERNS = [
-    (r"(?:中国)?信通院[^。，,；;无]{0,12}(?:认证|授权|背书|官方合作|联合出品)", "疑似机构背书表述"),
+    (r"(?:中国)?(?:信通院|工信部|工业和信息化部|网信办|国家互联网信息办公室|"
+     r"中国互联网协会|AIIA|人工智能产业发展联盟)[^。，,；;无]{0,12}"
+     r"(?:认证|授权|背书|官方合作|联合出品)", "疑似机构背书表述"),
     (r"(?<!无)官方(?:认证|背书|授权)", "疑似官方背书表述"),
 ]
 PII_PATTERNS = [
@@ -63,6 +67,8 @@ COMPLIANCE_FILE_EXCLUDES = ("test_",)
 # 标准正文版权：tianshu/ 新增 md 中法条编号密集出现即视为疑似收录正文全文
 LAW_CLAUSE_PATTERN = r"第[一二三四五六七八九十百\d]+条"
 LAW_CLAUSE_THRESHOLD = 5
+# 密钥文件类型：新增文件命中扩展名即拦（合规关第一梯队，2026-12-01）
+SECRET_FILE_EXTENSIONS = (".pem", ".key", ".env", ".p12", ".pfx", ".jks", ".keystore")
 
 
 def _sha(t):
@@ -226,8 +232,70 @@ def _count_law_clauses(text):
     return len(re.findall(LAW_CLAUSE_PATTERN, text))
 
 
+def _is_secret_file(path):
+    """密钥文件类型判断：扩展名命中 SECRET_FILE_EXTENSIONS 即疑似密钥。"""
+    return path.lower().endswith(SECRET_FILE_EXTENSIONS)
+
+
+def _repo_internal_modules(repo_root):
+    """收集仓库内部可导入的顶层模块名：顶层 .py 文件、顶层目录及其一级子目录/子模块。
+
+    仓库内部模块（如 operators/toumingdu 经 sys.path 注入后 import toumingdu）
+    按仓库内路径存在性放行，不算第三方依赖。
+    """
+    internal = set()
+    try:
+        entries = os.listdir(repo_root)
+    except OSError:
+        return internal
+    for name in entries:
+        if name.endswith(".py"):
+            internal.add(name[:-3])
+        elif os.path.isdir(os.path.join(repo_root, name)) and not name.startswith("."):
+            internal.add(name)
+            try:
+                for sub in os.listdir(os.path.join(repo_root, name)):
+                    if sub.endswith(".py"):
+                        internal.add(sub[:-3])
+                    elif os.path.isdir(os.path.join(repo_root, name, sub)):
+                        internal.add(sub)
+            except OSError:
+                pass
+    return internal
+
+
+def _nonstdlib_imports(py_source, repo_root):
+    """解析 Python 源码 import，返回非标准库且非仓库内部模块的顶层模块名。
+
+    纯标准库依赖纪律的自动化：sys.stdlib_module_names 判标准库；仓库内路径
+    存在性判内部模块；`from .` 相对导入跳过；语法错误返回空（由测试关兜底）。
+    """
+    import ast  # 标准库
+    try:
+        tree = ast.parse(py_source)
+    except SyntaxError:
+        return []
+    internal = _repo_internal_modules(repo_root)
+    bad = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            mods = [a.name for a in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            mods = [node.module]
+        else:
+            continue  # 相对导入（level>0）跳过
+        for m in mods:
+            top = m.split(".")[0]
+            if top in internal or top in sys.stdlib_module_names:
+                continue
+            if top not in bad:
+                bad.append(top)
+    return bad
+
+
 def check_compliance(branch):
-    """合规关：新增行无背书表述与真实个人信息，标准清单不收正文全文，许可证不删。
+    """合规关：新增行无背书表述与真实个人信息，标准清单不收正文全文，许可证不删；
+    新增文件非密钥类型，新增 Python 文件仅依赖标准库与仓库内部模块。
 
     合规评审反哺闸门（2026-12-01）：把「话出不出门」的合规纪律接进合并裁决。
     合成考题（benchmarks/）与测试样例（test_*）不参与个人信息扫描，避免误伤。
@@ -235,14 +303,24 @@ def check_compliance(branch):
     st = _git("diff", "--name-status", "main...%s" % branch)
     if st.returncode != 0:
         return {"ok": False, "detail": "diff 获取失败：%s" % st.stderr.strip()[:120]}
+    hits, added_py = [], []
     for line in st.stdout.splitlines():
         parts = line.split("\t")
-        if parts and parts[0].startswith("D") and parts[-1] == "LICENSE":
+        if not parts:
+            continue
+        status, path = parts[0], parts[-1]
+        if status.startswith("D") and path == "LICENSE":
             return {"ok": False, "detail": "删除许可证文件 LICENSE"}
+        if status.startswith("A"):
+            if _is_secret_file(path):
+                hits.append("疑似密钥文件：%s" % path)
+            elif path.endswith(".py") and not path.startswith(COMPLIANCE_PATH_EXCLUDES) \
+                    and not os.path.basename(path).startswith(COMPLIANCE_FILE_EXCLUDES):
+                added_py.append(path)
     diff_r = _git("diff", "main...%s" % branch, "-U0")
     if diff_r.returncode != 0:
         return {"ok": False, "detail": "diff 获取失败：%s" % diff_r.stderr.strip()[:120]}
-    hits, cur_path, clause_counts = [], "", {}
+    cur_path, clause_counts = "", {}
     for line in diff_r.stdout.splitlines():
         if line.startswith("+++"):
             cur_path = line[6:].strip().split("\t")[0]
@@ -261,9 +339,17 @@ def check_compliance(branch):
     for path, n in clause_counts.items():
         if n >= LAW_CLAUSE_THRESHOLD:
             hits.append("疑似收录标准正文全文（法条编号 %d 处）：%s" % (n, path))
+    for path in added_py:
+        c = _git("show", "%s:%s" % (branch, path))
+        if c.returncode != 0:
+            continue
+        bad = _nonstdlib_imports(c.stdout, ROOT)
+        if bad:
+            hits.append("第三方依赖（%s）：%s" % ("、".join(bad[:3]), path))
     if hits:
         return {"ok": False, "detail": "；".join(hits[:3])}
-    n_rules = len(ENDORSEMENT_PATTERNS) + len(PII_PATTERNS) + 1
+    n_rules = len(ENDORSEMENT_PATTERNS) + len(PII_PATTERNS) + 1 \
+        + len(SECRET_FILE_EXTENSIONS) + 1
     return {"ok": True, "detail": "合规规则 %d 条无命中" % n_rules}
 
 
