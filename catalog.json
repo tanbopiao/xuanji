@@ -65,7 +65,11 @@
     {"name": "fenlei", "dir": "operators/fenlei/", "role": "真值记录分类分级"},
     {"name": "yizhi", "dir": "operators/yizhi/", "role": "契约索引一致性校验"},
     {"name": "duizhang", "dir": "operators/duizhang/", "role": "清单对账（新增/删除/变更）"},
-    {"name": "piaoyi", "dir": "operators/piaoyi/", "role": "漂移度量与公理校验"}
+    {"name": "piaoyi", "dir": "operators/piaoyi/", "role": "漂移度量与公理校验"},
+    {"name": "fanjian", "dir": "operators/fanjian/", "role": "出口脱敏镜像护盾"},
+    {"name": "paihang", "dir": "operators/paihang/", "role": "提案分级队列"},
+    {"name": "guoyin", "dir": "operators/guoyin/", "role": "因果锚点补桩"},
+    {"name": "xiaolv", "dir": "operators/xiaolv/", "role": "适应度 Φ 回测"}
   ],
   "machine_interfaces": {
     "mcp": {"dir": "mcp/", "windows": ["盘点", "测试", "缺口"], "write_access": "拒绝所有写类动作"},
