@@ -46,9 +46,10 @@ class TestXuanHengLedger(unittest.TestCase):
 class TestSanitization(unittest.TestCase):
     def test_credential_line_caught(self):
         r = gate.check_sanitization.__wrapped__ if hasattr(gate.check_sanitization, "__wrapped__") else None
-        # 直接测规则表本身
+        # 直接测规则表本身；样本为占位假值，运行时拼接，不对应任何真实凭据
         import re
-        line = "+token = e2a6b21dd42a48fcabfb3a0a2c05565a"
+        sample_hex = "deadbeef" * 4
+        line = "+token = " + sample_hex
         hit = any(re.search(p, line) for p, _ in gate.SANITIZE_PATTERNS)
         self.assertTrue(hit)
 
