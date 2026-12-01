@@ -1,0 +1,126 @@
+# -*- coding: utf-8 -*-
+"""玄圭裁决闸测试：裁决册链条、脱敏规则、纪律关、fail-closed。"""
+import importlib.util
+import json
+import os
+import tempfile
+import unittest
+
+_BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def load_gate():
+    spec = importlib.util.spec_from_file_location(
+        "xuangui_gate", os.path.join(_BASE, "kernel", "xuangui_gate.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+gate = load_gate()
+
+
+class TestXuanHengLedger(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.path = os.path.join(self.tmp, "ledger.jsonl")
+        self.ledger = gate.XuanHengLedger(self.path)
+
+    def test_chain_append_and_verify(self):
+        self.ledger.append("a", {"x": 1})
+        self.ledger.append("a", {"x": 2})
+        ok, n = self.ledger.verify()
+        self.assertTrue(ok)
+        self.assertEqual(n, 2)
+
+    def test_tamper_detected(self):
+        self.ledger.append("a", {"x": 1})
+        self.ledger.append("a", {"x": 2})
+        lines = open(self.path, encoding="utf-8").read().splitlines()
+        rec = json.loads(lines[0])
+        rec["data"]["x"] = 999
+        lines[0] = json.dumps(rec, sort_keys=True, ensure_ascii=False)
+        open(self.path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        ok, _ = self.ledger.verify()
+        self.assertFalse(ok)
+
+
+class TestSanitization(unittest.TestCase):
+    def test_credential_line_caught(self):
+        r = gate.check_sanitization.__wrapped__ if hasattr(gate.check_sanitization, "__wrapped__") else None
+        # 直接测规则表本身
+        import re
+        line = "+token = e2a6b21dd42a48fcabfb3a0a2c05565a"
+        hit = any(re.search(p, line) for p, _ in gate.SANITIZE_PATTERNS)
+        self.assertTrue(hit)
+
+    def test_normal_line_passes(self):
+        import re
+        line = "+def add(a, b): return a + b  # 正常代码"
+        hit = any(re.search(p, line) for p, _ in gate.SANITIZE_PATTERNS)
+        self.assertFalse(hit)
+
+    def test_private_ip_caught(self):
+        import re
+        line = "+url = http://192.168.1.50:8080/api"
+        hit = any(re.search(p, line) for p, _ in gate.SANITIZE_PATTERNS)
+        self.assertTrue(hit)
+
+
+class TestDiscipline(unittest.TestCase):
+    def test_protected_deletion_rejected(self):
+        # 用假 diff 驱动：monkeypatch _git
+        orig = gate._git
+        gate._git = lambda *a: type("R", (), {"returncode": 0,
+                                              "stdout": "D\tdocs/脱敏对照表.md\nA\tnew.py\n",
+                                              "stderr": ""})()
+        try:
+            r = gate.check_discipline("fake")
+        finally:
+            gate._git = orig
+        self.assertFalse(r["ok"])
+        self.assertIn("docs/", r["detail"])
+
+    def test_no_delta_rejected(self):
+        orig = gate._git
+        gate._git = lambda *a: type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+        try:
+            r = gate.check_discipline("fake")
+        finally:
+            gate._git = orig
+        self.assertFalse(r["ok"])
+        self.assertIn("无增量", r["detail"])
+
+    def test_normal_change_passes(self):
+        orig = gate._git
+        gate._git = lambda *a: type("R", (), {"returncode": 0,
+                                              "stdout": "A\tnew.py\nM\tREADME.md\n",
+                                              "stderr": ""})()
+        try:
+            r = gate.check_discipline("fake")
+        finally:
+            gate._git = orig
+        self.assertTrue(r["ok"])
+
+
+class TestFailClosed(unittest.TestCase):
+    def test_ledger_failure_rejects_merge(self):
+        # 入册路径不可写 → 裁决必须 FAIL，即使三关全绿
+        broken = gate.XuanHengLedger(os.path.join(tempfile.mkdtemp(), "no_dir_x", "l.jsonl"))
+        # 把 os.makedirs 指向文件制造写失败
+        os.makedirs(os.path.dirname(broken.path), exist_ok=True)
+        open(broken.path, "w").write("x")  # 占位为文件，追加必炸
+        orig_tests = gate.check_tests
+        orig_san = gate.check_sanitization
+        orig_dis = gate.check_discipline
+        gate.check_tests = lambda: {"ok": True, "detail": "stub"}
+        gate.check_sanitization = lambda b: {"ok": True, "detail": "stub"}
+        gate.check_discipline = lambda b: {"ok": True, "detail": "stub"}
+        try:
+            r = gate.adjudicate("fake", do_merge=False, ledger=broken)
+        finally:
+            gate.check_tests, gate.check_sanitization, gate.check_discipline = orig_tests, orig_san, orig_dis
+        self.assertEqual(r["verdict"], "FAIL")
+        self.assertIn("audit_failed", r)
+
+
+if __name__ == "__main__":
+    unittest.main()
