@@ -60,7 +60,11 @@
     {"name": "xuantan", "dir": "operators/xuantan/", "role": "准入控制哨兵"},
     {"name": "xunheng", "dir": "operators/xunheng/", "role": "巡衡配额取数适配器"},
     {"name": "yuanzheng", "dir": "operators/yuanzheng/", "role": "信任根溯源"},
-    {"name": "yunzhuan", "dir": "operators/yunzhuan/", "role": "部署清单发布"}
+    {"name": "yunzhuan", "dir": "operators/yunzhuan/", "role": "部署清单发布"},
+    {"name": "fanjian", "dir": "operators/fanjian/", "role": "出口脱敏镜像护盾"},
+    {"name": "paihang", "dir": "operators/paihang/", "role": "提案分级队列"},
+    {"name": "guoyin", "dir": "operators/guoyin/", "role": "因果锚点补桩"},
+    {"name": "xiaolv", "dir": "operators/xiaolv/", "role": "适应度 Φ 回测"}
   ],
   "machine_interfaces": {
     "mcp": {"dir": "mcp/", "windows": ["盘点", "测试", "缺口"], "write_access": "拒绝所有写类动作"},
