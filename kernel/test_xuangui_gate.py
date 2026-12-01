@@ -188,3 +188,38 @@ class TestCompliance(unittest.TestCase):
         parts = "D\tLICENSE".split("\t")
         self.assertTrue(parts[0].startswith("D") and parts[-1] == "LICENSE")
 
+    def test_endorsement_extended_orgs_caught(self):
+        # 背书名单扩容：新机构 × 认可动词命中
+        for line in ("+方案已获工信部认证",
+                     "+经国家互联网信息办公室授权",
+                     "+AIIA官方合作单位",
+                     "+中国互联网协会联合出品"):
+            self.assertIsNotNone(gate._compliance_scan_line(line), line)
+
+    def test_endorsement_negation_still_passes(self):
+        # 否定语境豁免不因扩名单失效
+        self.assertIsNone(gate._compliance_scan_line("+本项目与工信部无认证关系"))
+
+    def test_secret_file_extension(self):
+        self.assertTrue(gate._is_secret_file("certs/server.pem"))
+        self.assertTrue(gate._is_secret_file("deploy/keystore.jks"))
+        self.assertTrue(gate._is_secret_file("CONFIG.KEY"))
+        self.assertFalse(gate._is_secret_file("docs/readme.md"))
+        self.assertFalse(gate._is_secret_file("kernel/monkey.py"))
+
+    def test_nonstdlib_import_caught(self):
+        bad = gate._nonstdlib_imports("import json\nimport requests\n", gate.ROOT)
+        self.assertEqual(bad, ["requests"])
+
+    def test_stdlib_import_passes(self):
+        self.assertEqual(gate._nonstdlib_imports(
+            "import json, os, sys\nfrom pathlib import Path\n", gate.ROOT), [])
+
+    def test_repo_internal_module_passes(self):
+        # operators/toumingdu 等仓库内部模块按路径存在性放行
+        self.assertEqual(gate._nonstdlib_imports("import toumingdu\n", gate.ROOT), [])
+
+    def test_relative_import_skipped(self):
+        src = "from . import helper\nfrom .pkg import thing\nimport os\n"
+        self.assertEqual(gate._nonstdlib_imports(src, gate.ROOT), [])
+
