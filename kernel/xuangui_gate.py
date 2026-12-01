@@ -14,7 +14,10 @@ SHA256+Merkle 链确权、审计失败即拒写）。本闸把同一纪律接到
   ② 脱敏关：新增行无凭据/密钥/内网特征（规则表可扩）；
   ③ 纪律关：不删保护路径（docs/、裁决册 kernel/state/），且相对 main 有真实增量；
   ④ 关检关：提案中的评测报告过透明度标尺机检（S1–S7）、评审关检记录过正反合
-     三关机检——方法学算子反哺闸门，机器替人盯纪律（无匹配记录则跳过）。
+     三关机检——方法学算子反哺闸门，机器替人盯纪律（无匹配记录则跳过）；
+  ⑤ 合规关（2026-12-01 合规评审反哺闸门）：新增行无机构背书表述与真实个人
+     信息，标准清单不收录正文全文，许可证不删——「话出不出门」的合规纪律
+     接进合并裁决。
 
 生长纪律：本地生长自由；推送远端需维护者发令。
 用法：
@@ -31,7 +34,7 @@ import subprocess
 import sys
 import time
 
-__version__ = "1.1"
+__version__ = "1.2"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER_PATH = os.path.join(ROOT, "kernel", "state", "xuangui_ledger.jsonl")
@@ -44,6 +47,22 @@ SANITIZE_PATTERNS = [
     (r"\b(?:192\.168|10\.\d+|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b", "内网地址"),
     (r"[A-Za-z0-9._%+-]+@(?:qq|163|gmail)\.com", "个人邮箱"),
 ]
+
+# 合规关规则表（合规评审反哺闸门，2026-12-01；命中即拒，按需扩充）
+ENDORSEMENT_PATTERNS = [
+    (r"(?:中国)?信通院[^。，,；;无]{0,12}(?:认证|授权|背书|官方合作|联合出品)", "疑似机构背书表述"),
+    (r"(?<!无)官方(?:认证|背书|授权)", "疑似官方背书表述"),
+]
+PII_PATTERNS = [
+    (r"(?<!\d)1[3-9]\d{9}(?!\d)", "疑似真实手机号"),
+    (r"(?<!\d)\d{17}[\dXx](?!\d)", "疑似身份证号"),
+]
+# 合成考题与测试样例不参与个人信息扫描
+COMPLIANCE_PATH_EXCLUDES = ("benchmarks/",)
+COMPLIANCE_FILE_EXCLUDES = ("test_",)
+# 标准正文版权：tianshu/ 新增 md 中法条编号密集出现即视为疑似收录正文全文
+LAW_CLAUSE_PATTERN = r"第[一二三四五六七八九十百\d]+条"
+LAW_CLAUSE_THRESHOLD = 5
 
 
 def _sha(t):
@@ -191,11 +210,69 @@ def check_sanity(branch):
     return {"ok": True, "detail": "关检记录机检 %d 个 JSON 无命中" % len(json_paths)}
 
 
+def _compliance_scan_line(body):
+    """合规关单行扫描：命中背书/个人信息规则返回标签，否则 None。"""
+    for pat, label in ENDORSEMENT_PATTERNS:
+        if re.search(pat, body):
+            return label
+    for pat, label in PII_PATTERNS:
+        if re.search(pat, body):
+            return label
+    return None
+
+
+def _count_law_clauses(text):
+    """统计法条编号出现次数（标准正文全文收录检测用）。"""
+    return len(re.findall(LAW_CLAUSE_PATTERN, text))
+
+
+def check_compliance(branch):
+    """合规关：新增行无背书表述与真实个人信息，标准清单不收正文全文，许可证不删。
+
+    合规评审反哺闸门（2026-12-01）：把「话出不出门」的合规纪律接进合并裁决。
+    合成考题（benchmarks/）与测试样例（test_*）不参与个人信息扫描，避免误伤。
+    """
+    st = _git("diff", "--name-status", "main...%s" % branch)
+    if st.returncode != 0:
+        return {"ok": False, "detail": "diff 获取失败：%s" % st.stderr.strip()[:120]}
+    for line in st.stdout.splitlines():
+        parts = line.split("\t")
+        if parts and parts[0].startswith("D") and parts[-1] == "LICENSE":
+            return {"ok": False, "detail": "删除许可证文件 LICENSE"}
+    diff_r = _git("diff", "main...%s" % branch, "-U0")
+    if diff_r.returncode != 0:
+        return {"ok": False, "detail": "diff 获取失败：%s" % diff_r.stderr.strip()[:120]}
+    hits, cur_path, clause_counts = [], "", {}
+    for line in diff_r.stdout.splitlines():
+        if line.startswith("+++"):
+            cur_path = line[6:].strip().split("\t")[0]
+            continue
+        if not line.startswith("+"):
+            continue
+        body = line[1:]
+        if cur_path.startswith(COMPLIANCE_PATH_EXCLUDES) or \
+                os.path.basename(cur_path).startswith(COMPLIANCE_FILE_EXCLUDES):
+            continue
+        label = _compliance_scan_line(body)
+        if label:
+            hits.append("%s：%s" % (label, body[:60].strip()))
+        if cur_path.startswith("tianshu/") and cur_path.endswith(".md"):
+            clause_counts[cur_path] = clause_counts.get(cur_path, 0) + _count_law_clauses(body)
+    for path, n in clause_counts.items():
+        if n >= LAW_CLAUSE_THRESHOLD:
+            hits.append("疑似收录标准正文全文（法条编号 %d 处）：%s" % (n, path))
+    if hits:
+        return {"ok": False, "detail": "；".join(hits[:3])}
+    n_rules = len(ENDORSEMENT_PATTERNS) + len(PII_PATTERNS) + 1
+    return {"ok": True, "detail": "合规规则 %d 条无命中" % n_rules}
+
+
 def adjudicate(branch, do_merge=False, ledger=None):
-    """裁决入口：四关全过且入册成功才 PASS；入册失败即拒（fail-closed）。"""
+    """裁决入口：五关全过且入册成功才 PASS；入册失败即拒（fail-closed）。"""
     ledger = ledger or XuanHengLedger()
     checks = {"tests": check_tests(), "sanitization": check_sanitization(branch),
-              "discipline": check_discipline(branch), "sanity": check_sanity(branch)}
+              "discipline": check_discipline(branch), "sanity": check_sanity(branch),
+              "compliance": check_compliance(branch)}
     verdict = "PASS" if all(c["ok"] for c in checks.values()) else "FAIL"
     merged = False
     if verdict == "PASS" and do_merge:
