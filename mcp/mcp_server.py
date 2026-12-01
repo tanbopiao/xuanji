@@ -10,7 +10,9 @@ import os
 
 from mcp.server.fastmcp import FastMCP
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.abspath(__file__))          # mcp/ 目录
+REPO = os.path.dirname(ROOT)                                # 总仓根目录
+KERNEL = os.path.join("kernel", "evolution.py")
 PY = "python3"  # 算子谱用系统解释器跑（依赖齐、口径与日常全绿一致）；服务端自身解释器仅承载 MCP 层
 TIMEOUT = 300
 
@@ -20,7 +22,7 @@ mcp = FastMCP("daotong-ops")
 def _run(cmd: str) -> str:
     """跑总控命令并返回摘要文本；失败不抛穿，原样带回。"""
     try:
-        r = subprocess.run([PY, "evolution.py", cmd], cwd=ROOT,
+        r = subprocess.run([PY, KERNEL, cmd], cwd=REPO,
                            capture_output=True, text=True, timeout=TIMEOUT)
         out = (r.stdout or "").strip()
         err = (r.stderr or "").strip()

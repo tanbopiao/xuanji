@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 总仓根目录
 LEDGER_DIR = os.path.join(ROOT, "ledger")
 
 # 谱系总表：名字 -> (目录, 工程职能)
@@ -123,7 +123,7 @@ def patrol():
         "operators": [], "xuangui": None, "suite": None,
     }
     for name, role in OPERATORS:
-        report["operators"].append(_operator_status(name, name))
+        report["operators"].append(_operator_status(name, os.path.join("operators", name)))
     xu = {"name": "xuangui", "dir": XUANGUI_PATH, "role": "验签回执三件套（谱册原型示范）"}
     xu["exists"] = os.path.isdir(XUANGUI_PATH)
     if xu["exists"]:
