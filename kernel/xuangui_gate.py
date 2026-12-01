@@ -6,13 +6,15 @@
 
 体系出处：玄圭是归壤八大构件之一——全域锁档写入自治内核（四类写入钩子全拦截、
 SHA256+Merkle 链确权、审计失败即拒写）。本闸把同一纪律接到璇玑总仓的分支合并上：
-提案分支先过三关，裁决通过即自动并入 main；裁决记录入玄衡册（只读追加、链式
+提案分支先过四关，裁决通过即自动并入 main；裁决记录入玄衡册（只读追加、链式
 哈希、可独立校验），入册失败即拒合并（fail-closed）。
 
-三关（任一不过即 FAIL）：
-  ① 测试关：全仓测试全绿（pytest）；
+四关（任一不过即 FAIL）：
+  ① 测试关：全仓测试全绿（pytest，含九星分仓与算子区）；
   ② 脱敏关：新增行无凭据/密钥/内网特征（规则表可扩）；
-  ③ 纪律关：不删保护路径（docs/、裁决册 kernel/state/），且相对 main 有真实增量。
+  ③ 纪律关：不删保护路径（docs/、裁决册 kernel/state/），且相对 main 有真实增量；
+  ④ 关检关：提案中的评测报告过透明度标尺机检（S1–S7）、评审关检记录过正反合
+     三关机检——方法学算子反哺闸门，机器替人盯纪律（无匹配记录则跳过）。
 
 生长纪律：本地生长自由；推送远端需维护者发令。
 用法：
@@ -29,7 +31,7 @@ import subprocess
 import sys
 import time
 
-__version__ = "1.0"
+__version__ = "1.1"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER_PATH = os.path.join(ROOT, "kernel", "state", "xuangui_ledger.jsonl")
@@ -93,7 +95,8 @@ class XuanHengLedger:
 def check_tests():
     """测试关：全仓测试全绿。pytest 不可用视为 FAIL（fail-closed）。"""
     dirs = [d for d in ("tianxuan", "tianji", "tianquan", "kaiyang",
-                        "yaoguang", "zuofu", "youbi", "yuheng") if os.path.isdir(os.path.join(ROOT, d))]
+                        "yaoguang", "zuofu", "youbi", "yuheng", "operators")
+            if os.path.isdir(os.path.join(ROOT, d))]
     try:
         r = subprocess.run([sys.executable, "-m", "pytest"] + dirs + ["-q"],
                            cwd=ROOT, capture_output=True, text=True, timeout=300)
@@ -142,11 +145,57 @@ def check_discipline(branch):
     return {"ok": True, "detail": "增量 %d 个文件，保护路径无损" % changes}
 
 
+def check_sanity(branch):
+    """关检关：提案中的评测报告过透明度标尺机检、评审关检记录过正反合三关机检。
+
+    方法学算子反哺闸门：规范不只躺在文档里，过闸时机器替人盯纪律。
+    无匹配记录则跳过（不误伤普通提案）；机检不过即 FAIL（fail-closed）。
+    """
+    r = _git("diff", "--name-only", "main...%s" % branch)
+    if r.returncode != 0:
+        return {"ok": False, "detail": "diff 取取失败：%s" % r.stderr.strip()[:120]}
+    json_paths = [p for p in r.stdout.splitlines() if p.endswith(".json")]
+    if not json_paths:
+        return {"ok": True, "detail": "无 JSON 记录，关检关跳过"}
+    for name in ("toumingdu", "zhengfanhe"):
+        p = os.path.join(ROOT, "operators", name)
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    try:
+        import toumingdu  # noqa: PLC0415
+        import zhengfanhe  # noqa: PLC0415
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "detail": "方法学算子加载失败：%s" % e}
+    findings = []
+    for path in json_paths:
+        c = _git("show", "%s:%s" % (branch, path))
+        if c.returncode != 0:
+            continue
+        try:
+            data = json.loads(c.stdout)
+        except Exception:  # noqa: BLE001
+            continue
+        if not isinstance(data, dict):
+            continue
+        if "gate1_line_check" in data or "gate3_four_questions" in data:
+            out = zhengfanhe.validate(data)
+            if not out["ok"]:
+                findings.append("%s 正反合机检：%s" % (path, "；".join(out["findings"][:2])))
+        if "dataset" in data and ("answer_model" in data or "judge_model" in data):
+            out = toumingdu.lint(data)
+            if not out["ok"]:
+                clauses = ",".join(f["clause"] for f in out["findings"][:3])
+                findings.append("%s 透明度标尺机检：%s" % (path, clauses))
+    if findings:
+        return {"ok": False, "detail": "；".join(findings[:3])}
+    return {"ok": True, "detail": "关检记录机检 %d 个 JSON 无命中" % len(json_paths)}
+
+
 def adjudicate(branch, do_merge=False, ledger=None):
-    """裁决入口：三关全过且入册成功才 PASS；入册失败即拒（fail-closed）。"""
+    """裁决入口：四关全过且入册成功才 PASS；入册失败即拒（fail-closed）。"""
     ledger = ledger or XuanHengLedger()
     checks = {"tests": check_tests(), "sanitization": check_sanitization(branch),
-              "discipline": check_discipline(branch)}
+              "discipline": check_discipline(branch), "sanity": check_sanity(branch)}
     verdict = "PASS" if all(c["ok"] for c in checks.values()) else "FAIL"
     merged = False
     if verdict == "PASS" and do_merge:
