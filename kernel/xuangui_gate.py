@@ -15,10 +15,11 @@ SHA256+Merkle 链确权、审计失败即拒写）。本闸把同一纪律接到
   ③ 纪律关：不删保护路径（docs/、裁决册 kernel/state/），且相对 main 有真实增量；
   ④ 关检关：提案中的评测报告过透明度标尺机检（S1–S7）、评审关检记录过正反合
      三关机检——方法学算子反哺闸门，机器替人盯纪律（无匹配记录则跳过）；
-  ⑤ 合规关（2026-12-01 合规评审反哺闸门）：新增行无机构背书表述与真实个人
-     信息，标准清单不收录正文全文，许可证不删；新增文件不得为密钥类型
-     （.pem/.key/.env 等），新增 Python 文件仅依赖标准库与仓库内部模块
-     ——「话出不出门」的合规纪律接进合并裁决。
+  ⑤ 合规关（2026-12-01 合规评审反哺闸门）：新增行无机构背书表述、真实个人
+     信息（含个人邮箱域、Luhn 校验银行卡号），标准清单不收录正文全文，许可
+     证不删；新增文件不得为密钥类型（.pem/.key/.env 等），新增 Python 文件
+     仅依赖标准库与仓库内部模块，新增媒体素材须带 AI 生成标识，新增数据
+     文件附出处软提醒——「话出不出门」的合规纪律接进合并裁决。
 
 生长纪律：本地生长自由；推送远端需维护者发令。
 用法：
@@ -35,7 +36,7 @@ import subprocess
 import sys
 import time
 
-__version__ = "1.3"
+__version__ = "1.4"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER_PATH = os.path.join(ROOT, "kernel", "state", "xuangui_ledger.jsonl")
@@ -69,6 +70,19 @@ LAW_CLAUSE_PATTERN = r"第[一二三四五六七八九十百\d]+条"
 LAW_CLAUSE_THRESHOLD = 5
 # 密钥文件类型：新增文件命中扩展名即拦（合规关第一梯队，2026-12-01）
 SECRET_FILE_EXTENSIONS = (".pem", ".key", ".env", ".p12", ".pfx", ".jks", ".keystore")
+# 个人信息补全（合规关第二梯队，2026-12-01）：个人邮箱域，与脱敏关双保险
+PERSONAL_EMAIL_PATTERN = (
+    r"[A-Za-z0-9._%+-]+@(?:qq|163|126|gmail|outlook|hotmail|foxmail|sina|sohu|139|icloud|live)\.(?:com|net)"
+)
+# 银行卡号：13–19 位、首位 3–6（主流卡组织）且通过 Luhn 校验即疑似卡号
+BANK_CARD_PREFIXES = ("3", "4", "5", "6")
+# AI 生成素材标识：新增媒体素材文件名或路径须含标识词，否则拦（标识办法纪律）
+AI_MEDIA_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp",
+                       ".mp4", ".mov", ".avi", ".webm", ".mp3", ".wav", ".flac", ".m4a")
+AI_MEDIA_MARKERS = ("生成", "合成")
+# 数据出处软提醒：新增数据文件时提醒确认来源与授权，只提醒不拦截
+DATA_FILE_EXTENSIONS = (".csv", ".tsv", ".jsonl", ".parquet", ".xlsx", ".xls")
+PROVENANCE_MARKERS = ("出处", "来源", "source", "provenance")
 
 
 def _sha(t):
@@ -224,7 +238,78 @@ def _compliance_scan_line(body):
     for pat, label in PII_PATTERNS:
         if re.search(pat, body):
             return label
+    if re.search(PERSONAL_EMAIL_PATTERN, body):
+        return "疑似个人邮箱"
+    return _bank_card_label(body)
+
+
+def _luhn_ok(digits):
+    """Luhn 校验（模 10 双倍加权）。"""
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        d = int(ch)
+        if i % 2 == 1:
+            d *= 2
+            if d > 9:
+                d -= 9
+        total += d
+    return total % 10 == 0
+
+
+def _bank_card_label(body):
+    """银行卡号检测：13–19 位数字段、首位 3–6 且通过 Luhn 即疑似卡号。
+
+    身份证号由 PII 规则先行命中（18 位），不会走到这里重复报；随机流水号
+    多数首位不在 3–6 且难同时通过 Luhn，控制误报。
+    """
+    for run in re.findall(r"\d{13,19}", body):
+        if not re.search(r"(?<!\d)%s(?!\d)" % run, body):
+            continue  # 更长数字串的片段，不算独立号码
+        if run[0] not in BANK_CARD_PREFIXES:
+            continue
+        if _luhn_ok(run):
+            return "疑似银行卡号（Luhn 校验通过）"
     return None
+
+
+def _ai_media_marked(path):
+    """AI 生成素材标识判断：文件名含「生成/合成」或 ai 分词、路径含 ai-generated 即视为已标识。"""
+    lower = path.lower()
+    name = os.path.basename(lower)
+    if any(m in name for m in AI_MEDIA_MARKERS):
+        return True
+    if re.search(r"(?:^|[-_.])ai(?:[-_.]|$)", name) or "ai-generated" in lower:
+        return True
+    return False
+
+
+def _ai_media_unlabeled_paths(added_paths, all_changed_paths):
+    """新增媒体素材未带 AI 生成标识的清单。
+
+    机器无法分辨素材是否 AI 生成，故要求二选一：命名带标识，或变更集随附
+    素材说明/出处文件（含「素材/出处/来源/source」字样）视为已声明。
+    """
+    unlabeled = [p for p in added_paths
+                 if p.lower().endswith(AI_MEDIA_EXTENSIONS) and not _ai_media_marked(p)]
+    if not unlabeled:
+        return []
+    for p in all_changed_paths:
+        low = p.lower()
+        if any(m in low for m in ("素材", "出处", "来源", "source", "ai-generated")):
+            return []
+    return unlabeled
+
+
+def _needs_data_reminder(added_paths, all_changed_paths):
+    """数据出处软提醒：新增数据文件且本次变更无出处说明文件时，返回待提醒清单。"""
+    data_added = [p for p in added_paths if p.lower().endswith(DATA_FILE_EXTENSIONS)]
+    if not data_added:
+        return None
+    for p in all_changed_paths:
+        low = p.lower()
+        if any(m in low for m in PROVENANCE_MARKERS):
+            return None
+    return data_added
 
 
 def _count_law_clauses(text):
@@ -294,8 +379,10 @@ def _nonstdlib_imports(py_source, repo_root):
 
 
 def check_compliance(branch):
-    """合规关：新增行无背书表述与真实个人信息，标准清单不收正文全文，许可证不删；
-    新增文件非密钥类型，新增 Python 文件仅依赖标准库与仓库内部模块。
+    """合规关：新增行无背书表述与真实个人信息（含个人邮箱、Luhn 银行卡号），
+    标准清单不收正文全文，许可证不删；新增文件非密钥类型，新增 Python 文件
+    仅依赖标准库与仓库内部模块，新增媒体素材须带 AI 生成标识；新增数据文件
+    无出处说明时软提醒（不拦截）。
 
     合规评审反哺闸门（2026-12-01）：把「话出不出门」的合规纪律接进合并裁决。
     合成考题（benchmarks/）与测试样例（test_*）不参与个人信息扫描，避免误伤。
@@ -303,15 +390,17 @@ def check_compliance(branch):
     st = _git("diff", "--name-status", "main...%s" % branch)
     if st.returncode != 0:
         return {"ok": False, "detail": "diff 获取失败：%s" % st.stderr.strip()[:120]}
-    hits, added_py = [], []
+    hits, added_py, added_paths, all_paths = [], [], [], []
     for line in st.stdout.splitlines():
         parts = line.split("\t")
         if not parts:
             continue
         status, path = parts[0], parts[-1]
+        all_paths.append(path)
         if status.startswith("D") and path == "LICENSE":
             return {"ok": False, "detail": "删除许可证文件 LICENSE"}
         if status.startswith("A"):
+            added_paths.append(path)
             if _is_secret_file(path):
                 hits.append("疑似密钥文件：%s" % path)
             elif path.endswith(".py") and not path.startswith(COMPLIANCE_PATH_EXCLUDES) \
@@ -346,11 +435,18 @@ def check_compliance(branch):
         bad = _nonstdlib_imports(c.stdout, ROOT)
         if bad:
             hits.append("第三方依赖（%s）：%s" % ("、".join(bad[:3]), path))
+    for path in _ai_media_unlabeled_paths(added_paths, all_paths):
+        hits.append("AI 生成素材未标识（命名含 ai/生成/合成，或随附素材说明）：%s" % path)
     if hits:
         return {"ok": False, "detail": "；".join(hits[:3])}
     n_rules = len(ENDORSEMENT_PATTERNS) + len(PII_PATTERNS) + 1 \
-        + len(SECRET_FILE_EXTENSIONS) + 1
-    return {"ok": True, "detail": "合规规则 %d 条无命中" % n_rules}
+        + len(SECRET_FILE_EXTENSIONS) + 1 + 1 + 1 + 1 + 1
+    detail = "合规规则 %d 条无命中" % n_rules
+    reminder = _needs_data_reminder(added_paths, all_paths)
+    if reminder:
+        detail += "；软提醒：新增数据文件 %d 个（%s），请确认数据出处与授权" % (
+            len(reminder), "、".join(reminder[:2]))
+    return {"ok": True, "detail": detail}
 
 
 def adjudicate(branch, do_merge=False, ledger=None):
