@@ -57,6 +57,12 @@ python3 registry_gate.py selftest
 python3 fence_rule_engine.py selftest
 ```
 
+## L5 联邦同步（体系内资产，接口桩已出）
+
+蓝图所载 L5 联邦记忆同步（op_012 拉取 / op_013 合并 / op_014 推送）涉记忆网关内网端口与节点拓扑，按提炼纪律只出接口桩与协议文档，不搬实现——候令后专项提炼。
+
+接口桩在 `federation/`：协议数据结构 + 形状校验器（端点只收引用名，实值地址特征即拒）+ fail-closed 桩，协议文档见 `federation/PROTOCOL.md`。
+
 ## 60 秒跑通
 
 ```bash
