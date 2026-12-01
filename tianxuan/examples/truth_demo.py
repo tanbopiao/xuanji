@@ -31,7 +31,7 @@ def main():
     # 2. 元证：出身链登记
     prov = Provenance()
     prov.record("report-1212", source="evolve.py 提案器", digest=snap["sha256"])
-    prov.record("report-1212-final", source="候裁评审定稿",
+    prov.record("report-1212-final", source="评审定稿",
                 parent="report-1212", digest=snap["sha256"])
     chain_ok = prov.verify_chain("report-1212-final")
     print(f"[元证] 出身链核验：{chain_ok}（叶→根共 {len(prov.trace('report-1212-final'))} 节）")
