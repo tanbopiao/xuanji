@@ -265,6 +265,16 @@
       "name": "pingfen",
       "dir": "operators/pingfen/",
       "role": "稳态评分（四维加权百分制）"
+    },
+    {
+      "name": "duanrong",
+      "dir": "operators/duanrong/",
+      "role": "推演栈分段熔断（分段快照、链式哈希、越限熔断）"
+    },
+    {
+      "name": "jinhua",
+      "dir": "operators/jinhua/",
+      "role": "进化分支版本树（分支提交、版本树、负向回滚）"
     }
   ],
   "machine_interfaces": {
@@ -296,8 +306,20 @@
         "repo": "https://github.com/tanbopiao/rbgs-redteam",
         "demo": "https://www.huodouai.com/competitions/rbgs/index.html"
       },
-      "trace_layers": ["工程正本", "证据链存档", "线上演示站", "运行时状态", "真值库台账"],
-      "counts": {"evidence_files": 245, "fixtures": 612, "variants_snapshot": 679, "intercept_variants": 116, "spotcheck_pairs": 32},
+      "trace_layers": [
+        "工程正本",
+        "证据链存档",
+        "线上演示站",
+        "运行时状态",
+        "真值库台账"
+      ],
+      "counts": {
+        "evidence_files": 245,
+        "fixtures": 612,
+        "variants_snapshot": 679,
+        "intercept_variants": 116,
+        "spotcheck_pairs": 32
+      },
       "summary": "作品从 11-14 报名到 11-30 提报复核的进化时间线与五层落库位置对照；计数口径闭环：夹具 612 条、变体累计 679（11-22 07:56 快照）。",
       "status": "proposal-pending-gate"
     }
