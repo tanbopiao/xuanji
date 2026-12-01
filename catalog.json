@@ -283,5 +283,23 @@
       "gate_selftest": "python3 kernel/xuangui_gate.py selftest",
       "gate_verify": "python3 kernel/xuangui_gate.py verify"
     }
-  }
+  },
+  "docs_assets": [
+    {
+      "id": "docs-hongqiao-rbgs-trace-20261201",
+      "title": "虹桥黑客松《报销保卫战》云端溯源对照表",
+      "kind": "trace-report",
+      "doc": "docs/虹桥报销保卫战-云端溯源对照表-20261201.md",
+      "date": "2026-12-01",
+      "subject": "AI 财务同事：报销保卫战 · 红队引擎（被攻击对象：守账员智能体朏朏）",
+      "public_links": {
+        "repo": "https://github.com/tanbopiao/rbgs-redteam",
+        "demo": "https://www.huodouai.com/competitions/rbgs/index.html"
+      },
+      "trace_layers": ["工程正本", "证据链存档", "线上演示站", "运行时状态", "真值库台账"],
+      "counts": {"evidence_files": 245, "fixtures": 612, "variants_snapshot": 679, "intercept_variants": 116, "spotcheck_pairs": 32},
+      "summary": "作品从 11-14 报名到 11-30 提报复核的进化时间线与五层落库位置对照；计数口径闭环：夹具 612 条、变体累计 679（11-22 07:56 快照）。",
+      "status": "proposal-pending-gate"
+    }
+  ]
 }
