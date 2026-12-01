@@ -21,58 +21,247 @@
     "gate": {
       "script": "kernel/xuangui_gate.py",
       "gates": [
-        {"name": "测试关", "rule": "全仓测试全绿（pytest）"},
-        {"name": "脱敏关", "rule": "新增行无凭据/密钥/内网特征"},
-        {"name": "纪律关", "rule": "不删保护路径（docs/、ledger/），相对 main 有真实增量"}
+        {
+          "name": "测试关",
+          "rule": "全仓测试全绿（pytest）"
+        },
+        {
+          "name": "脱敏关",
+          "rule": "新增行无凭据/密钥/内网特征"
+        },
+        {
+          "name": "纪律关",
+          "rule": "不删保护路径（docs/、ledger/），相对 main 有真实增量"
+        }
       ],
       "fail_closed": true,
       "ledger": "玄衡册：只读追加、链式哈希、可独立校验（kernel/xuangui_gate.py verify）"
     },
-    "proposal_types": ["考题", "威胁向量", "规则包"]
+    "proposal_types": [
+      "考题",
+      "威胁向量",
+      "规则包"
+    ]
   },
   "constellations": [
-    {"star": "天枢", "dir": "tianshu/", "role": "标准锚定：对照信通院官方标准逐条立清单、建映射"},
-    {"star": "天璇", "dir": "tianxuan/", "role": "真值存证：金匮快照、元证出身链、逆元冲销"},
-    {"star": "天玑", "dir": "tianji/", "role": "算子谱：任务、选路、探链、部署、活性、水位、度量、归一"},
-    {"star": "天权", "dir": "tianquan/", "role": "评测阅卷：三包考卷，判读器实判、断言聚合、成绩单出炉"},
-    {"star": "玉衡", "dir": "yuheng/", "role": "治理闭环：围栏、网关、账本、锁档、审计链"},
-    {"star": "开阳", "dir": "kaiyang/", "role": "守护自愈：天罡巡检、九枢治乱、女娲修复"},
-    {"star": "摇光", "dir": "yaoguang/", "role": "安全对抗：金光净化、玄坛把门、盟府管钥"},
-    {"star": "左辅", "dir": "zuofu/", "role": "接口工具：内核盘点出真状态，MCP 只读三窗放状态"},
-    {"star": "右弼", "dir": "youbi/", "role": "共治社区：建木共治树协议五步"}
+    {
+      "star": "天枢",
+      "dir": "tianshu/",
+      "role": "标准锚定：对照信通院官方标准逐条立清单、建映射"
+    },
+    {
+      "star": "天璇",
+      "dir": "tianxuan/",
+      "role": "真值存证：金匮快照、元证出身链、逆元冲销"
+    },
+    {
+      "star": "天玑",
+      "dir": "tianji/",
+      "role": "算子谱：任务、选路、探链、部署、活性、水位、度量、归一"
+    },
+    {
+      "star": "天权",
+      "dir": "tianquan/",
+      "role": "评测阅卷：三包考卷，判读器实判、断言聚合、成绩单出炉"
+    },
+    {
+      "star": "玉衡",
+      "dir": "yuheng/",
+      "role": "治理闭环：围栏、网关、账本、锁档、审计链"
+    },
+    {
+      "star": "开阳",
+      "dir": "kaiyang/",
+      "role": "守护自愈：天罡巡检、九枢治乱、女娲修复"
+    },
+    {
+      "star": "摇光",
+      "dir": "yaoguang/",
+      "role": "安全对抗：金光净化、玄坛把门、盟府管钥"
+    },
+    {
+      "star": "左辅",
+      "dir": "zuofu/",
+      "role": "接口工具：内核盘点出真状态，MCP 只读三窗放状态"
+    },
+    {
+      "star": "右弼",
+      "dir": "youbi/",
+      "role": "共治社区：建木共治树协议五步"
+    }
   ],
   "operators": [
-    {"name": "guinie", "dir": "operators/guinie/", "role": "质量门禁"},
-    {"name": "guiyuan", "dir": "operators/guiyuan/", "role": "归元（候选）"},
-    {"name": "hengzheng", "dir": "operators/hengzheng/", "role": "心跳持续验证"},
-    {"name": "jiheng", "dir": "operators/jiheng/", "role": "可观测性度量"},
-    {"name": "jinguang", "dir": "operators/jinguang/", "role": "输入净化防护"},
-    {"name": "jinkui", "dir": "operators/jinkui/", "role": "档案快照冷备"},
-    {"name": "jiushu", "dir": "operators/jiushu/", "role": "九枢治乱状态机（故障处置）"},
-    {"name": "mengfu", "dir": "operators/mengfu/", "role": "凭据治理规范"},
-    {"name": "niyuan", "dir": "operators/niyuan/", "role": "逆元横切原语（冲销）"},
-    {"name": "nuwa", "dir": "operators/nuwa/", "role": "女娲自愈系统种子算子"},
-    {"name": "tiangang", "dir": "operators/tiangang/", "role": "天罡守护（巡检·发现·处置·上报）"},
-    {"name": "tianzhuan", "dir": "operators/tianzhuan/", "role": "任务指令 DSL"},
-    {"name": "verifyone", "dir": "operators/verifyone/", "role": "统一验证门面"},
-    {"name": "wailian", "dir": "operators/wailian/", "role": "外域 HTTP 逻辑链路"},
-    {"name": "xingyuan", "dir": "operators/xingyuan/", "role": "行辕通路组件"},
-    {"name": "xuantan", "dir": "operators/xuantan/", "role": "准入控制哨兵"},
-    {"name": "xunheng", "dir": "operators/xunheng/", "role": "巡衡配额取数适配器"},
-    {"name": "yuanzheng", "dir": "operators/yuanzheng/", "role": "信任根溯源"},
-    {"name": "yunzhuan", "dir": "operators/yunzhuan/", "role": "部署清单发布"},
-    {"name": "quchong", "dir": "operators/quchong/", "role": "哈希指纹去重分桶"},
-    {"name": "fenlei", "dir": "operators/fenlei/", "role": "真值记录分类分级"},
-    {"name": "yizhi", "dir": "operators/yizhi/", "role": "契约索引一致性校验"},
-    {"name": "duizhang", "dir": "operators/duizhang/", "role": "清单对账（新增/删除/变更）"},
-    {"name": "piaoyi", "dir": "operators/piaoyi/", "role": "漂移度量与公理校验"},
-    {"name": "fanjian", "dir": "operators/fanjian/", "role": "出口脱敏镜像护盾"},
-    {"name": "paihang", "dir": "operators/paihang/", "role": "提案分级队列"},
-    {"name": "guoyin", "dir": "operators/guoyin/", "role": "因果锚点补桩"},
-    {"name": "xiaolv", "dir": "operators/xiaolv/", "role": "适应度 Φ 回测"}
+    {
+      "name": "guinie",
+      "dir": "operators/guinie/",
+      "role": "质量门禁"
+    },
+    {
+      "name": "guiyuan",
+      "dir": "operators/guiyuan/",
+      "role": "归元（候选）"
+    },
+    {
+      "name": "hengzheng",
+      "dir": "operators/hengzheng/",
+      "role": "心跳持续验证"
+    },
+    {
+      "name": "jiheng",
+      "dir": "operators/jiheng/",
+      "role": "可观测性度量"
+    },
+    {
+      "name": "jinguang",
+      "dir": "operators/jinguang/",
+      "role": "输入净化防护"
+    },
+    {
+      "name": "jinkui",
+      "dir": "operators/jinkui/",
+      "role": "档案快照冷备"
+    },
+    {
+      "name": "jiushu",
+      "dir": "operators/jiushu/",
+      "role": "九枢治乱状态机（故障处置）"
+    },
+    {
+      "name": "mengfu",
+      "dir": "operators/mengfu/",
+      "role": "凭据治理规范"
+    },
+    {
+      "name": "niyuan",
+      "dir": "operators/niyuan/",
+      "role": "逆元横切原语（冲销）"
+    },
+    {
+      "name": "nuwa",
+      "dir": "operators/nuwa/",
+      "role": "女娲自愈系统种子算子"
+    },
+    {
+      "name": "tiangang",
+      "dir": "operators/tiangang/",
+      "role": "天罡守护（巡检·发现·处置·上报）"
+    },
+    {
+      "name": "tianzhuan",
+      "dir": "operators/tianzhuan/",
+      "role": "任务指令 DSL"
+    },
+    {
+      "name": "verifyone",
+      "dir": "operators/verifyone/",
+      "role": "统一验证门面"
+    },
+    {
+      "name": "wailian",
+      "dir": "operators/wailian/",
+      "role": "外域 HTTP 逻辑链路"
+    },
+    {
+      "name": "xingyuan",
+      "dir": "operators/xingyuan/",
+      "role": "行辕通路组件"
+    },
+    {
+      "name": "xuantan",
+      "dir": "operators/xuantan/",
+      "role": "准入控制哨兵"
+    },
+    {
+      "name": "xunheng",
+      "dir": "operators/xunheng/",
+      "role": "巡衡配额取数适配器"
+    },
+    {
+      "name": "yuanzheng",
+      "dir": "operators/yuanzheng/",
+      "role": "信任根溯源"
+    },
+    {
+      "name": "yunzhuan",
+      "dir": "operators/yunzhuan/",
+      "role": "部署清单发布"
+    },
+    {
+      "name": "quchong",
+      "dir": "operators/quchong/",
+      "role": "哈希指纹去重分桶"
+    },
+    {
+      "name": "fenlei",
+      "dir": "operators/fenlei/",
+      "role": "真值记录分类分级"
+    },
+    {
+      "name": "yizhi",
+      "dir": "operators/yizhi/",
+      "role": "契约索引一致性校验"
+    },
+    {
+      "name": "duizhang",
+      "dir": "operators/duizhang/",
+      "role": "清单对账（新增/删除/变更）"
+    },
+    {
+      "name": "piaoyi",
+      "dir": "operators/piaoyi/",
+      "role": "漂移度量与公理校验"
+    },
+    {
+      "name": "fanjian",
+      "dir": "operators/fanjian/",
+      "role": "出口脱敏镜像护盾"
+    },
+    {
+      "name": "paihang",
+      "dir": "operators/paihang/",
+      "role": "提案分级队列"
+    },
+    {
+      "name": "guoyin",
+      "dir": "operators/guoyin/",
+      "role": "因果锚点补桩"
+    },
+    {
+      "name": "xiaolv",
+      "dir": "operators/xiaolv/",
+      "role": "适应度 Φ 回测"
+    },
+    {
+      "name": "zhaodan",
+      "dir": "operators/zhaodan/",
+      "role": "可复算判定（照胆T1-T5：判定入链/锚定/离线重放/归因）"
+    },
+    {
+      "name": "toumingdu",
+      "dir": "operators/toumingdu/",
+      "role": "透明度标尺机检（S1-S7：配置声明/逐题留痕/静默失败检测等）"
+    },
+    {
+      "name": "aem",
+      "dir": "operators/aem/",
+      "role": "元御AEM分级（A/E/M三轴定档+降档铁律+过程判据封顶）"
+    },
+    {
+      "name": "zhengfanhe",
+      "dir": "operators/zhengfanhe/",
+      "role": "正反合三关机检（行号复核/删AI味/四问绑事实）"
+    }
   ],
   "machine_interfaces": {
-    "mcp": {"dir": "mcp/", "windows": ["盘点", "测试", "缺口"], "write_access": "拒绝所有写类动作"},
+    "mcp": {
+      "dir": "mcp/",
+      "windows": [
+        "盘点",
+        "测试",
+        "缺口"
+      ],
+      "write_access": "拒绝所有写类动作"
+    },
     "commands": {
       "test_all": "for t in $(find . -name \"test_*.py\"); do python3 \"$t\"; done",
       "patrol": "python3 kernel/evolution.py patrol",

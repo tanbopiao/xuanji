@@ -20,8 +20,8 @@
 
 ```text
 xuanji/
-├── operators/   # 28 个算子（各带单测）
-├── operators/   # 28 个算子（各带单测）
+├── operators/   # 32 个算子（各带单测）
+├── operators/   # 32 个算子（各带单测）
 ├── kernel/      # 总控进化轮（盘点/测试/缺口/快照）
 ├── mcp/         # 只读三窗 MCP 服务
 ├── docs/        # 拓扑、裁决、账本文档与脱敏对照表
