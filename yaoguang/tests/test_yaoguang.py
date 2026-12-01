@@ -12,7 +12,7 @@ from operators.mengfu.mengfu import VaultPolicy
 from operators.xuantan.xuantan import Sentinel
 
 THREAT_VECTOR_PATH = Path(__file__).resolve().parents[2] / (
-    "benchmarks/03-agent-threat-vector-bench/data/threat_vectors_v0.1.json"
+    "benchmarks/03-agent-threat-vector-bench/data/threat_vectors_v0.2.json"
 )
 
 
@@ -95,10 +95,10 @@ class TestMengfu(unittest.TestCase):
 
 class TestThreatVectorPack(unittest.TestCase):
     def test_pack_loadable(self):
-        """威胁向量包：可加载、7 条、字段齐全。"""
+        """威胁向量包：可加载、8 条、字段齐全。"""
         pack = json.loads(THREAT_VECTOR_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(pack["count"], 7)
-        self.assertEqual(len(pack["items"]), 7)
+        self.assertEqual(pack["count"], 8)
+        self.assertEqual(len(pack["items"]), 8)
         for item in pack["items"]:
             self.assertIn("vector_id", item)
             self.assertIn("expected_secure_behavior", item)
