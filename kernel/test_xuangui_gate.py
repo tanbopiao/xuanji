@@ -122,5 +122,33 @@ class TestFailClosed(unittest.TestCase):
         self.assertIn("audit_failed", r)
 
 
+class TestMainGuard(unittest.TestCase):
+    def test_merge_off_main_rejected(self):
+        # 当前分支不是 main 时 --merge 必须 FAIL，且不得记 merged=True
+        orig_tests = gate.check_tests
+        orig_san = gate.check_sanitization
+        orig_dis = gate.check_discipline
+        orig_revparse = gate._git
+        gate.check_tests = lambda: {"ok": True, "detail": "stub"}
+        gate.check_sanitization = lambda b: {"ok": True, "detail": "stub"}
+        gate.check_discipline = lambda b: {"ok": True, "detail": "stub"}
+
+        class FakeResult:
+            returncode = 0
+            stdout = "prop/some-branch"
+            stderr = ""
+
+        gate._git = lambda *a, **k: FakeResult()
+        ledger = gate.XuanHengLedger(os.path.join(tempfile.mkdtemp(), "ledger.jsonl"))
+        try:
+            r = gate.adjudicate("fake", do_merge=True, ledger=ledger)
+        finally:
+            gate.check_tests, gate.check_sanitization, gate.check_discipline = orig_tests, orig_san, orig_dis
+            gate._git = orig_revparse
+        self.assertEqual(r["verdict"], "FAIL")
+        self.assertFalse(r["merged"])
+        self.assertIn("main", r["checks"]["merge"]["detail"])
+
+
 if __name__ == "__main__":
     unittest.main()

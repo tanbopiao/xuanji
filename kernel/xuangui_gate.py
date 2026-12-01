@@ -199,6 +199,13 @@ def adjudicate(branch, do_merge=False, ledger=None):
     verdict = "PASS" if all(c["ok"] for c in checks.values()) else "FAIL"
     merged = False
     if verdict == "PASS" and do_merge:
+        cur = _git("rev-parse", "--abbrev-ref", "HEAD")
+        cur_branch = cur.stdout.strip() if cur.returncode == 0 else ""
+        if cur_branch != "main":
+            checks["merge"] = {"ok": False,
+                               "detail": "闸门须在 main 上执行裁决（当前分支 %s），拒绝合并" % (cur_branch or "未知")}
+            verdict = "FAIL"
+    if verdict == "PASS" and do_merge:
         m = _git("merge", "--no-ff", branch, "-m",
                  "merge: 玄圭裁决通过，自动并入 %s（裁决入册可复算）" % branch)
         if m.returncode == 0:
