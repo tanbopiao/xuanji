@@ -38,6 +38,7 @@ jobs:
           else
             git checkout --orphan evolution-archive
             git rm -rf --quiet . 2>/dev/null || true
+            rm -rf ledger
           fi
           mkdir -p ledger
           cp /tmp/snapshots/evolution-*.json ledger/
