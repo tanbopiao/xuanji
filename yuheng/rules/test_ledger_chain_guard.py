@@ -108,5 +108,37 @@ class TestAddedLinesFromDiff(unittest.TestCase):
         self.assertEqual(guard.added_lines_from_diff(diff), ["+new line"])
 
 
+class TestVerifyForest(unittest.TestCase):
+    def _lines(self, entries):
+        return [json.dumps(e, ensure_ascii=False) for e in entries]
+
+    def test_two_lanes_forest_passes(self):
+        a1 = _make_entry("milestone", "lane-a-1", "GENESIS")
+        a2 = _make_entry("milestone", "lane-a-2", a1["sha256"])
+        b1 = _make_entry("milestone", "lane-b-1", "GENESIS")
+        ok, details = guard.verify_forest(self._lines([a1, b1, a2]))
+        self.assertTrue(ok)
+        self.assertIn("forest 3 entries: PASS", details)
+
+    def test_orphan_prev_fails(self):
+        a1 = _make_entry("milestone", "first", "GENESIS")
+        orphan = _make_entry("milestone", "orphan", "deadbeef")
+        ok, _ = guard.verify_forest(self._lines([a1, orphan]))
+        self.assertFalse(ok)
+
+    def test_tampered_digest_fails(self):
+        a1 = _make_entry("milestone", "first", "GENESIS")
+        bad = dict(a1)
+        bad["summary"] = "tampered"
+        ok, _ = guard.verify_forest(self._lines([a1, bad]))
+        self.assertFalse(ok)
+
+    def test_sixteen_char_digest_accepted(self):
+        e = _make_entry("milestone", "truncated", "GENESIS")
+        e["sha256"] = e["sha256"][:16]
+        ok, _ = guard.verify_forest(self._lines([e]))
+        self.assertTrue(ok)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
