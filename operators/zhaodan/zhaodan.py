@@ -28,6 +28,11 @@ def record_hash(prev_hash: str, record: dict) -> str:
 class VerdictChain:
     """判定哈希链：T1 缺要素即拒入链；T2 链式锚定，链头定期外发。"""
 
+    def describe(self) -> dict:
+        return {"name": "zhaodan",
+                "role": "可复算判定（照胆T1-T5：判定入链/锚定/离线重放/归因）",
+                "stage": "m1"}
+
     def __init__(self):
         self.records = []
         self.head = GENESIS

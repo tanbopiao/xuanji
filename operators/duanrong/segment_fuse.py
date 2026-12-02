@@ -32,6 +32,12 @@ import hashlib, json, os, time
 class SegmentFuse:
     """推演栈分段熔断器：长链路推演自动分段快照，单段超时封存并释放，真值节点不丢。"""
 
+    @classmethod
+    def describe(cls) -> dict:
+        return {"name": "duanrong",
+                "role": "推演栈分段熔断（分段快照、链式哈希、越限熔断）",
+                "stage": "m1"}
+
     def __init__(self, ledger_dir, segment_timeout=30.0, stack_watermark=64, enabled=True):
         self.ledger_dir = ledger_dir          # 快照账本目录（只增不覆盖）
         self.segment_timeout = segment_timeout

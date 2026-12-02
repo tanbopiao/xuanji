@@ -19,6 +19,15 @@ def _f(clause, detail):
     return {"clause": clause, "ok": False, "detail": detail}
 
 
+class TransparencyLint:
+    """谱册自述壳：盘点轮经 describe() 识别本算子。"""
+
+    def describe(self) -> dict:
+        return {"name": "toumingdu",
+                "role": "透明度标尺机检（S1-S7：配置声明/逐题留痕/静默失败检测等）",
+                "stage": "m1"}
+
+
 def lint(report: dict) -> dict:
     """按 S1–S7 机检评测报告；返回逐条发现，全过才 ok。"""
     findings = []
