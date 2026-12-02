@@ -32,6 +32,12 @@ import hashlib, json, os, time
 class EvolutionTree:
     """进化分支版本树：分支标记 + 稳态阈值 + 偏离公理基线自动回滚至上一个可信快照。"""
 
+    @classmethod
+    def describe(cls) -> dict:
+        return {"name": "jinhua",
+                "role": "进化分支版本树（分支提交、版本树、负向回滚）",
+                "stage": "m1"}
+
     def __init__(self, tree_dir, stability_threshold=0.6, axiom_check=None, enabled=True):
         self.tree_dir = tree_dir
         self.quarantine_dir = os.path.join(tree_dir, "quarantine")   # 坏分支隔离区

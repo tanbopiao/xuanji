@@ -12,6 +12,15 @@ import json
 GATE3_QUESTIONS = ("evidence", "strength", "overreach", "challenge")
 
 
+class ZhengfanheGate:
+    """谱册自述壳：盘点轮经 describe() 识别本算子。"""
+
+    def describe(self) -> dict:
+        return {"name": "zhengfanhe",
+                "role": "正反合三关机检（行号复核/删AI味/四问绑事实）",
+                "stage": "m1"}
+
+
 def validate(review: dict) -> dict:
     """机检发布前三关关检记录；返回逐条发现，三关全过才 ok。"""
     findings = []

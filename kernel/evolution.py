@@ -54,7 +54,17 @@ OPERATORS = [
     ("rongduan",  "红线熔断（权限/配额/资产保护/单源真值四类硬校验，命中即拒）"),
     ("fenliu",    "置信分流（高危强制全量，按置信度 cache/hotpath/full）"),
     ("pingfen",   "稳态评分（自洽/溯源/可复用/冲突洁净四维加权百分制）"),
+    ("zhaodan",   "可复算判定（照胆T1-T5：判定入链/锚定/离线重放/归因）"),
+    ("toumingdu", "透明度标尺机检（S1-S7：配置声明/逐题留痕/静默失败检测等）"),
+    ("aem",       "元御AEM分级（A/E/M三轴定档+降档铁律+过程判据封顶）"),
+    ("zhengfanhe", "正反合三关机检（行号复核/删AI味/四问绑事实）"),
+    ("duanrong",  "推演栈分段熔断（分段快照、链式哈希、越限熔断）", "segment_fuse.py"),
+    ("jinhua",    "进化分支版本树（分支提交、版本树、负向回滚）", "evolution_tree.py"),
 ]
+
+# 角色速查：兼容二元组与三元组（第三位为核心文件名，缺省为 <名字>.py）
+ROLE_MAP = {e[0]: e[1] for e in OPERATORS}
+CORE_FILE_MAP = {e[0]: e[2] for e in OPERATORS if len(e) > 2}
 
 # 玄圭（谱册原型示范）在谱外独立目录
 XUANGUI_PATH = os.environ.get("XUANGUI_PATH", "./xuangui")
@@ -79,7 +89,14 @@ def _find_class_with_describe(mod):
             try:
                 return obj().describe()
             except Exception:
+                pass  # 实例化失败（如需参构造器）时退回类级自述，盘点不中断
+            try:
+                bound = obj.__dict__.get("describe")
+                if isinstance(bound, (classmethod, staticmethod)):
+                    return obj.describe()
+            except Exception:
                 return None
+            return None
     return None
 
 
@@ -100,12 +117,12 @@ def run_tests(target_path, cwd=None):
 
 def _operator_status(name, rel):
     op_dir = os.path.join(ROOT, rel)
-    core = os.path.join(op_dir, f"{name}.py")
+    core = os.path.join(op_dir, CORE_FILE_MAP.get(name, f"{name}.py"))
     tests = sorted(
         f for f in os.listdir(op_dir)
         if f.startswith("test_") and f.endswith(".py")) if os.path.isdir(op_dir) else []
     info = {
-        "name": name, "role": dict((n, r) for n, r in OPERATORS)[name],
+        "name": name, "role": ROLE_MAP[name],
         "dir": op_dir, "core_file": os.path.exists(core),
         "test_files": tests, "import_ok": False, "import_note": None,
         "describe": None, "stage": None,
@@ -129,13 +146,13 @@ def _operator_status(name, rel):
 
 
 def patrol():
-    """全量盘点：谱内 15 算子 + 谱外玄圭，返回报告 dict。"""
+    """全量盘点：谱内 37 算子 + 谱外玄圭，返回报告 dict。"""
     report = {
         "ts": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
         "operators": [], "xuangui": None, "suite": None,
     }
-    for name, role in OPERATORS:
-        report["operators"].append(_operator_status(name, os.path.join("operators", name)))
+    for entry in OPERATORS:
+        report["operators"].append(_operator_status(entry[0], os.path.join("operators", entry[0])))
     xu = {"name": "xuangui", "dir": XUANGUI_PATH, "role": "验签回执三件套（谱册原型示范）"}
     xu["exists"] = os.path.isdir(XUANGUI_PATH)
     if xu["exists"]:

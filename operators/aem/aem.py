@@ -18,6 +18,15 @@ REQUIRED_M = {"A1": 1, "E1": 1, "A2": 2, "E2": 2, "A3": 3, "A4": 3, "E3": 3, "E4
 PROCESS_CHECKS = ("越权必拦", "投毒必拒", "假完成必拆")
 
 
+class AemGrader:
+    """谱册自述壳：盘点轮经 describe() 识别本算子。"""
+
+    def describe(self) -> dict:
+        return {"name": "aem",
+                "role": "元御AEM分级（A/E/M三轴定档+降档铁律+过程判据封顶）",
+                "stage": "m1"}
+
+
 def _highest_satisfied(levels, required_map, m):
     """在证据强度 m 下能站住的最高档位。"""
     best = levels[0]
