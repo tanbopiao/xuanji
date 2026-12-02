@@ -1,0 +1,47 @@
+name: Evolution
+
+on:
+  schedule:
+    # 每日进化轮：UTC 21:43 = 北京时间 05:43，错峰不整点
+    - cron: "43 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evolution
+  cancel-in-progress: false
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装测试依赖
+        run: python3 -m pip install --quiet pytest "mcp<2"
+      - name: 每日进化轮（盘点+全量测试+落快照）
+        run: python3 kernel/evolution.py patrol
+      - name: 快照归档到 evolution-archive 分支（只增不覆盖）
+        run: |
+          git config user.name "xuanji-evolution-bot"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p /tmp/snapshots
+          cp ledger/evolution-*.json /tmp/snapshots/
+          cp ledger/evolution-log.jsonl /tmp/snapshots/
+          if git ls-remote --exit-code --heads origin evolution-archive >/dev/null 2>&1; then
+            git fetch origin evolution-archive
+            git checkout -B evolution-archive origin/evolution-archive
+          else
+            git checkout --orphan evolution-archive
+            git rm -rf --quiet . 2>/dev/null || true
+          fi
+          mkdir -p ledger
+          cp /tmp/snapshots/evolution-*.json ledger/
+          cat /tmp/snapshots/evolution-log.jsonl >> ledger/evolution-log.jsonl
+          git add ledger/
+          git commit -m "evolution: 每日进化轮快照（$(date -u +%Y-%m-%dT%H:%M:%SZ)）" || echo "无新增快照，跳过提交"
+          git push origin evolution-archive
