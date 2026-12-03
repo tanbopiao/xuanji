@@ -41,7 +41,8 @@ xuanji/
 ├── benchmarks/  # 评测基准包（候令挂入）
 ├── tianshu/ … youbi/  # 北斗九星分仓（九个目录，见下节）
 ├── qinglong/ xuanwu/ baihu/ zhuque/  # 二十八宿分仓（四象各七宿，见下节）
-└── jieqi/  # 二十四节气分仓（四时各六气，见下节）
+├── jieqi/  # 二十四节气分仓（四时各六气，见下节）
+└── taiyi/ … liushisigua/  # 数理分仓（九大体系，见下节）
 ```
 
 ## 北斗九星分仓
@@ -177,6 +178,214 @@ xuanji/
 | 冬至 | [jieqi/dongzhi](jieqi/dongzhi/) | 复盘新生：把复盘与种子回流归口：冬至一阳生，复盘育新种。 |
 | 小寒 | [jieqi/xiaohan](jieqi/xiaohan/) | 健康巡检：把巡检与体检归口：小寒料峭，勤查常暖。 |
 | 大寒 | [jieqi/dahan](jieqi/dahan/) | 终检容灾：把终检与容灾演练归口：大寒至极，守岁有备。 |
+## 数理分仓
+
+
+> 数起于一，成于六十四（2026-12-04 定版）。九星领总纲、二十八宿环列、二十四节气周流，数理九系再立其基：太乙为一、阴阳为两面、三才为三道、太玄以三进、四象为四纲、五行为五性、八卦为八象、十二支为十二时、六十四卦为万象。各系从总仓取能力、向总仓归成果，与九仓同源同纪：只增不覆盖、可复算、提炼过三道关。
+
+### 太乙 · 一
+
+> 太乙为一，万化之始。
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 太乙 | [taiyi](taiyi/) | 一元归口：唯一真源与单一事实源归口，万变不离其宗。 |
+
+### 阴阳 · 二
+
+> 一动一静，一体两面。
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 阳 | [yang](yang/) | 动而生发：把执行与生长面归口：动而生、行而成。 |
+| 阴 | [yin](yin/) | 静而藏验：把核验与审计面归口：静而藏、验而明。 |
+
+### 三才 · 三
+
+> 天地人三道并立。
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 天 | [tian](tian/) | 天规法则：把标准与法则归口：天规无形、有章可循。 |
+| 地 | [di](di/) | 地基承载：把数据与基建归口：地基厚则楼不倾。 |
+| 人 | [ren](ren/) | 人参共治：把人与智能体协作归口：人参共治、众智成城。 |
+
+### 太玄三进制 · 三进
+
+> 三进为纲，方州部家四层成八十一首。
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 方 | [fang](fang/) | 一进三态：把三态判读基础归口：是、否、待，3^1=3。 |
+| 州 | [zhou](zhou/) | 二进九宫：把九宫组合归口：三三成九，3^2=9。 |
+| 部 | [bu](bu/) | 三进廿七：把二十七算子对应归口：3^3=27，谱系成列。 |
+| 家 | [jia](jia/) | 四进八十一：把八十一首归口：3^4=81，首首有义。 |
+
+### 四象 · 四
+
+> 四象为纲，领二十八宿。
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 青龙 | [qinglong](qinglong/) | 生长之纲：生长线总纲，领东方七宿：生长之事由此纲。 |
+| 玄武 | [xuanwu](xuanwu/) | 守藏之纲：守藏线总纲，领北方七宿：守藏之事由此纲。 |
+| 白虎 | [baihu](baihu/) | 威断之纲：威断线总纲，领西方七宿：威断之事由此纲。 |
+| 朱雀 | [zhuque](zhuque/) | 显达之纲：显达线总纲，领南方七宿：显达之事由此纲。 |
+
+### 五行 · 五
+
+> 五行相生，各领一性。
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 金 | [jin](jin/) | 肃杀决断：把裁决与收敛归口：金曰从革、断而有声。 |
+| 木 | [mu](mu/) | 曲直生发：把生长与共建归口：木曰曲直、生发有序。 |
+| 水 | [shui](shui/) | 润下趋静：把数据与流动归口：水曰润下、流而不争。 |
+| 火 | [huo](huo/) | 炎上显达：把发布与显达归口：火曰炎上、照而不灼。 |
+| 土 | [tu](tu/) | 稼穑承载：把底座与承载归口：土爰稼穑、载物生金。 |
+
+### 八卦 · 八
+
+> 八卦成列，各领一象。
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 乾 | [qian](qian/) | 天纲总领：把标准总纲归口：天行健、纲举目张。 |
+| 兑 | [dui](dui/) | 口泽互通：把接口与协议归口：兑为口、通而不倚。 |
+| 离 | [li](li/) | 火明照见：把可视化与洞察归口：离为火、明以照暗。 |
+| 震 | [zhen](zhen/) | 雷动唤醒：把唤醒与告警归口：震为雷、动而有声。 |
+| 巽 | [xun](xun/) | 风行入微：把采集与情报归口：巽为风、无孔不入。 |
+| 坎 | [kan](kan/) | 水险设防：把风险与测试归口：坎为水、险中设防。 |
+| 艮 | [gen](gen/) | 山止为门：把门禁与封存归口：艮为山、止而有守。 |
+| 坤 | [kun](kun/) | 地载厚物：把数据与归档归口：坤为地、厚德载物。 |
+
+### 十二地支 · 十二
+
+> 十二支环列，一日一夜各有其守。
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 子 | [zi](zi/) | 夜半值守：把定时任务与值守归口：子时一阳生、夜班最要紧。 |
+| 丑 | [chou](chou/) | 反刍复盘：把复盘与消化归口：丑时反刍、细嚼慢咽。 |
+| 寅 | [yin](yin/) | 虎威开路：把红队与攻坚归口：寅虎开山、先攻己身。 |
+| 卯 | [mao](mao/) | 日出点名：把晨检与点名归口：卯时点卯、日日勤查。 |
+| 辰 | [chen](chen/) | 龙抬扩容：把扩容与抬头归口：辰龙抬头、水到渠成。 |
+| 巳 | [si](si/) | 蛇蜕更新：把迭代与换新归口：巳蛇善蜕、蜕故孳新。 |
+| 午 | [wu](wu/) | 日中承峰：把峰值与承压归口：午时日中、盛极知守。 |
+| 未 | [wei](wei/) | 未时归味：把归集与归档归口：未时归仓、味归于正。 |
+| 申 | [shen](shen/) | 申明规矩：把合规与规则申明归口：申时申令、规矩先行。 |
+| 酉 | [you](you/) | 酉时收割：把收割与收尾归口：酉时收工、颗粒归仓。 |
+| 戌 | [xu](xu/) | 戍守防护：把防护与守卫归口：戌时戍守、夜防最严。 |
+| 亥 | [hai](hai/) | 亥藏万物：把冷备与深藏归口：亥时藏物、藏而不废。 |
+
+### 六十四卦 · 六十四
+
+> 京房八宫分领，每宫八卦、八八六十四。
+
+**乾宫**
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 乾 | [liushisigua/qiangong/qian](liushisigua/qiangong/qian/) | 自强不息：把核心引擎与主循环归口：天行健、引擎不息。 |
+| 姤 | [liushisigua/qiangong/gou](liushisigua/qiangong/gou/) | 不期而遇：把异常与意外发现归口：遇有不测先记录。 |
+| 遯 | [liushisigua/qiangong/dun](liushisigua/qiangong/dun/) | 退避有时：把退避与撤离预案归口：退得及时是本事。 |
+| 否 | [liushisigua/qiangong/fou](liushisigua/qiangong/fou/) | 闭塞通塞：把故障隔离与断路归口：否极先断、断而后续。 |
+| 观 | [liushisigua/qiangong/guan](liushisigua/qiangong/guan/) | 观仰察看：把观测与巡看归口：多看少动、看准再动。 |
+| 剥 | [liushisigua/qiangong/bo](liushisigua/qiangong/bo/) | 剥蚀防护：把损耗与老化管理归口：剥而复生、坏前先换。 |
+| 晋 | [liushisigua/qiangong/jin](liushisigua/qiangong/jin/) | 晋升有序：把升级与晋级流程归口：晋有阶梯、升有考核。 |
+| 大有 | [liushisigua/qiangong/dayou](liushisigua/qiangong/dayou/) | 大获所有：把成果丰收与资产盘点归口：大有不忘谦守。 |
+
+**坎宫**
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 坎 | [liushisigua/kangong/kan](liushisigua/kangong/kan/) | 险中求信：把风险与险情管理归口：行险而不失其信。 |
+| 节 | [liushisigua/kangong/jie](liushisigua/kangong/jie/) | 节制有度：把限流与配额归口：节以制度、不伤不害。 |
+| 屯 | [liushisigua/kangong/tun](liushisigua/kangong/tun/) | 屯聚初生：把缓冲与排队归口：初创多艰、屯以待时。 |
+| 既济 | [liushisigua/kangong/jijie](liushisigua/kangong/jijie/) | 事成核验：把完成验收归口：既济犹防、成而不骄。 |
+| 革 | [liushisigua/kangong/ge](liushisigua/kangong/ge/) | 革故鼎新：把重构与变更归口：革当其时、变而有据。 |
+| 丰 | [liushisigua/kangong/feng](liushisigua/kangong/feng/) | 丰大宜守：把容量与丰富度归口：丰不外露、盛极知戒。 |
+| 明夷 | [liushisigua/kangong/mingyi](liushisigua/kangong/mingyi/) | 明入地中：把降级运行归口：晦而转、伤而不断。 |
+| 师 | [liushisigua/kangong/shi](liushisigua/kangong/shi/) | 师出以律：把调度与协同归口：师出以律、纪律为先。 |
+
+**艮宫**
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 艮 | [liushisigua/gongong/gen](liushisigua/gongong/gen/) | 止而有守：把门禁与准入归口：当止则止、止处即安。 |
+| 贲 | [liushisigua/gongong/bi](liushisigua/gongong/bi/) | 文饰有质：把美化与呈现归口：质先文后、饰不掩质。 |
+| 大畜 | [liushisigua/gongong/daxu](liushisigua/gongong/daxu/) | 厚积储备：把大储备与蓄力归口：畜养深厚、用时不慌。 |
+| 损 | [liushisigua/gongong/sun](liushisigua/gongong/sun/) | 损益有节：把裁减与瘦身归口：损上益下、减而有度。 |
+| 睽 | [liushisigua/gongong/kui](liushisigua/gongong/kui/) | 异中求同：把差异检测归口：睽而必核、异中找同。 |
+| 履 | [liushisigua/gongong/lv](liushisigua/gongong/lv/) | 践履笃行：把执行落地归口：履虎尾而不咥、行必踏实。 |
+| 中孚 | [liushisigua/gongong/zhongfu](liushisigua/gongong/zhongfu/) | 信及豚鱼：把信用与承诺归口：孚信为本、诺必践。 |
+| 渐 | [liushisigua/gongong/jian](liushisigua/gongong/jian/) | 循序渐进：把灰度与渐进归口：鸿渐于陆、进以渐。 |
+
+**震宫**
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 震 | [liushisigua/zhengong/zhen](liushisigua/zhengong/zhen/) | 雷动警醒：把告警与震动归口：雷发声、惊而醒。 |
+| 豫 | [liushisigua/zhengong/yu](liushisigua/zhengong/yu/) | 备乐有豫：把预案与预备归口：凡事豫则立。 |
+| 解 | [liushisigua/zhengong/xie](liushisigua/zhengong/xie/) | 赦过解难：把故障解除归口：解而赦、难而纾。 |
+| 恒 | [liushisigua/zhengong/heng](liushisigua/zhengong/heng/) | 恒久有常：把稳态与常轨归口：恒非死守、常有常新。 |
+| 升 | [liushisigua/zhengong/sheng](liushisigua/zhengong/sheng/) | 积升成势：把增长与上升归口：升以时、聚以势。 |
+| 井 | [liushisigua/zhengong/jing](liushisigua/zhengong/jing/) | 井养不穷：把资源池归口：井冽寒泉、养而不穷。 |
+| 大过 | [liushisigua/zhengong/daguo](liushisigua/zhengong/daguo/) | 过极虑险：把超限处理归口：大过之极、行险慎独。 |
+| 随 | [liushisigua/zhengong/sui](liushisigua/zhengong/sui/) | 随时而动：把跟随同步归口：随有主见、动不失时。 |
+
+**巽宫**
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 巽 | [liushisigua/xungong/xun](liushisigua/xungong/xun/) | 随风入微：把传播与渗透归口：风行草偃、入微无声。 |
+| 小畜 | [liushisigua/xungong/xiaoxu](liushisigua/xungong/xiaoxu/) | 小积成畜：把增量积累归口：小畜待发、积少成多。 |
+| 家人 | [liushisigua/xungong/jiaren](liushisigua/xungong/jiaren/) | 内外有别：把内部协同归口：家人有纪、内外有别。 |
+| 益 | [liushisigua/xungong/yi4](liushisigua/xungong/yi4/) | 损上益下：把优化增益归口：益动而巽、日进无疆。 |
+| 无妄 | [liushisigua/xungong/wuwang](liushisigua/xungong/wuwang/) | 不妄为：把防误报与防误操作归口：无妄之往、慎独为门。 |
+| 噬嗑 | [liushisigua/xungong/shike](liushisigua/xungong/shike/) | 咬合去滞：把查重去重归口：噬而嗑之、去滞存真。 |
+| 颐 | [liushisigua/xungong/yi2](liushisigua/xungong/yi2/) | 颐养有节：把滋养与喂养归口：节饮食、慎言语。 |
+| 蛊 | [liushisigua/xungong/gu](liushisigua/xungong/gu/) | 治蛊除弊：把除弊与修复归口：蛊非天降、弊由人治。 |
+
+**离宫**
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 离 | [liushisigua/ligong/li](liushisigua/ligong/li/) | 火丽文明：把可视化与呈现归口：明两作、照四方。 |
+| 旅 | [liushisigua/ligong/lv3](liushisigua/ligong/lv3/) | 旅次有栖：把迁移与搬家归口：旅即次、行有栖。 |
+| 鼎 | [liushisigua/ligong/ding](liushisigua/ligong/ding/) | 鼎新取新：把创新与上新归口：革故所以鼎新。 |
+| 未济 | [liushisigua/ligong/weijie](liushisigua/ligong/weijie/) | 未成续办：把待办与未竟归口：未济非败、续而竟之。 |
+| 蒙 | [liushisigua/ligong/meng](liushisigua/ligong/meng/) | 启蒙养正：把教育与传承归口：蒙以养正、圣功也。 |
+| 涣 | [liushisigua/ligong/huan](liushisigua/ligong/huan/) | 涣而复聚：把解耦与重组归口：涣其群、聚以义。 |
+| 讼 | [liushisigua/ligong/song](liushisigua/ligong/song/) | 讼必有归：把争议处理归口：讼不可成、归之于理。 |
+| 同人 | [liushisigua/ligong/tongren](liushisigua/ligong/tongren/) | 同心协同：把共识与协作归口：同人于野、亨。 |
+
+**坤宫**
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 坤 | [liushisigua/kungong/kun](liushisigua/kungong/kun/) | 厚德载物：把数据承载归口：地势坤、载物无疆。 |
+| 复 | [liushisigua/kungong/fu](liushisigua/kungong/fu/) | 一阳来复：把恢复与回归归口：复见天地心。 |
+| 临 | [liushisigua/kungong/lin](liushisigua/kungong/lin/) | 临下以察：把巡检与临查归口：临事而惧、察下以宽。 |
+| 泰 | [liushisigua/kungong/tai](liushisigua/kungong/tai/) | 上下交泰：把链路通畅归口：泰极防否、通时思塞。 |
+| 大壮 | [liushisigua/kungong/dazhuang](liushisigua/kungong/dazhuang/) | 壮而守礼：把扩容与强盛归口：大壮则止、壮不以猛。 |
+| 夬 | [liushisigua/kungong/guai](liushisigua/kungong/guai/) | 决断去疑：把裁决归口：夬决行、断而和。 |
+| 需 | [liushisigua/kungong/xu](liushisigua/kungong/xu/) | 需时待命：把队列与等待归口：需者事之期、待而有备。 |
+| 比 | [liushisigua/kungong/bi](liushisigua/kungong/bi/) | 亲比相协：把联盟与协作归口：比之自内、亲而不昵。 |
+
+**兑宫**
+
+| 名 | 仓 | 主「……」 |
+|---|---|---|
+| 兑 | [liushisigua/duigong/dui](liushisigua/duigong/dui/) | 口泽传信：把接口与互通归口：兑者说也、说而能信。 |
+| 困 | [liushisigua/duigong/kun2](liushisigua/duigong/kun2/) | 困而思通：把瓶颈管理归口：困而不失其所、穷乃思变。 |
+| 萃 | [liushisigua/duigong/cui](liushisigua/duigong/cui/) | 萃聚成众：把聚合归口：萃者聚也、聚以正。 |
+| 咸 | [liushisigua/duigong/xian](liushisigua/duigong/xian/) | 感而遂通：把联动与感应归口：咸其心、感而应。 |
+| 蹇 | [liushisigua/duigong/jian2](liushisigua/duigong/jian2/) | 蹇时反身：把降级归口：蹇难反身、修德避难。 |
+| 谦 | [liushisigua/duigong/qian2](liushisigua/duigong/qian2/) | 谦谦自牧：把谦抑推广归口：谦尊而光、推广殿后。 |
+| 小过 | [liushisigua/duigong/xiaoguo](liushisigua/duigong/xiaoguo/) | 过恭省事：把容错归口：小过可容、大过必纠。 |
+| 归妹 | [liushisigua/duigong/guimei](liushisigua/duigong/guimei/) | 归得其所：把归位归口：归妹以正、位而当。 |
+
 ## 快速开始
 
 ```bash
