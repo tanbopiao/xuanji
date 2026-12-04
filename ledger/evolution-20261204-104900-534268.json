@@ -1,0 +1,809 @@
+{
+ "ts": "2026-12-04T10:48:51+08:00",
+ "operators": [
+  {
+   "name": "nuwa",
+   "role": "双引擎拓扑修复状态机（应急链环+五层嵌套）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/nuwa",
+   "core_file": true,
+   "test_files": [
+    "test_nuwa.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "nuwa",
+    "role": "双引擎拓扑修复状态机",
+    "stage": "m1",
+    "nested_layers": 0,
+    "converged": false
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "4"
+  },
+  {
+   "name": "tiangang",
+   "role": "守护自愈引擎（巡检-发现-交枢-上报）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/tiangang",
+   "core_file": true,
+   "test_files": [
+    "test_drill.py",
+    "test_seed_bridge.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "tiangang",
+    "role": "巡检-发现-处置-上报的守护循环",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "8"
+  },
+  {
+   "name": "jiushu",
+   "role": "七步治乱状态机（辨乱→镇浊→重整→修补→平衡→沉淀→终勘）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/jiushu",
+   "core_file": true,
+   "test_files": [
+    "test_jiushu.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "jiushu",
+    "role": "七步治乱状态机",
+    "stage": "m1",
+    "steps": [
+     "辨乱",
+     "镇浊",
+     "重整",
+     "修补",
+     "平衡",
+     "沉淀",
+     "终勘"
+    ],
+    "escalation_threshold": 9
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "4"
+  },
+  {
+   "name": "tianzhuan",
+   "role": "任务指令 DSL / 调度（秩序编译）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/tianzhuan",
+   "core_file": true,
+   "test_files": [
+    "test_tianzhuan.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "tianzhuan",
+    "role": "把使命编译成可执行指令序列",
+    "stage": "m1",
+    "verbs": [
+     "上报",
+     "体检",
+     "入库",
+     "巡查",
+     "恢复",
+     "暂停",
+     "生长",
+     "采集"
+    ]
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "jinkui",
+   "role": "档案 / 快照 / 冷备（只增不覆盖）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/jinkui",
+   "core_file": true,
+   "test_files": [
+    "test_jinkui.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "jinkui",
+    "role": "关键状态快照归档，只增不覆盖",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "hengzheng",
+   "role": "心跳 / 持续验证（活性证明）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/hengzheng",
+   "core_file": true,
+   "test_files": [
+    "test_hengzheng.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "hengzheng",
+    "role": "节点心跳与持续活性证明",
+    "stage": "m1",
+    "nodes": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "guinie",
+   "role": "质量门禁 / 规范校验（统一标尺）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/guinie",
+   "core_file": true,
+   "test_files": [
+    "test_guinie.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "guinie",
+    "role": "L0检查与发布前门禁的统一标尺",
+    "stage": "m1",
+    "rules": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "mengfu",
+   "role": "凭据政策 / 保险库规范（永不存真实钥匙）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/mengfu",
+   "core_file": true,
+   "test_files": [
+    "test_mengfu.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "mengfu",
+    "role": "密钥治理政策层，永不存真实钥匙",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "jiheng",
+   "role": "可观测性 / 度量（观天象而知体系）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/jiheng",
+   "core_file": true,
+   "test_files": [
+    "test_jiheng.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "jiheng",
+    "role": "指标采集与仪表，观天象而知体系",
+    "stage": "m1",
+    "counters": 0,
+    "gauges": 0,
+    "series": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "yunzhuan",
+   "role": "部署清单 / 云端发布（可重放、可回滚）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/yunzhuan",
+   "core_file": true,
+   "test_files": [
+    "test_yunzhuan.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "yunzhuan",
+    "role": "部署即符箓：清单化、可重放、可回滚",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "4"
+  },
+  {
+   "name": "yuanzheng",
+   "role": "信任根 / 来源追溯（万物有据可查）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/yuanzheng",
+   "core_file": true,
+   "test_files": [
+    "test_yuanzheng.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "yuanzheng",
+    "role": "每条产物的出身链，有据可查",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "jinguang",
+   "role": "输入净化 / 防护（入口净化层）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/jinguang",
+   "core_file": true,
+   "test_files": [
+    "test_jinguang.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "jinguang",
+    "role": "入口处的净化与防护层",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "xuantan",
+   "role": "准入控制 / 哨兵（门卫）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/xuantan",
+   "core_file": true,
+   "test_files": [
+    "test_xuantan.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "xuantan",
+    "role": "门卫：谁能进、进到哪、留什么痕",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "4"
+  },
+  {
+   "name": "verifyone",
+   "role": "统一验证门面（聚合恒证/圭臬/玄圭）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/verifyone",
+   "core_file": true,
+   "test_files": [
+    "test_verifyone.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "verifyone",
+    "role": "聚合恒证/圭臬/玄圭的统一验证入口",
+    "stage": "m1",
+    "verifiers": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "niyuan",
+   "role": "逆元补偿原语（可逆撤销/补偿事务/可撤销演化，ZY-TRUTH-NIYUAN-001）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/niyuan",
+   "core_file": true,
+   "test_files": [
+    "test_niyuan.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "niyuan",
+    "stage": "m1",
+    "role": "真值算子可逆补偿原语（AxiomGate/记忆池/台账/冲突消解底层）",
+    "registered": 0,
+    "active": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "8"
+  },
+  {
+   "name": "wailian",
+   "role": "外域HTTP逻辑链路（全域外联通衢/链路注册/探活留痕，ZY-TRUTH-WAILIAN-001）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/wailian",
+   "core_file": true,
+   "test_files": [
+    "test_wailian.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "wailian",
+    "role": "外域HTTP逻辑链路构建与心跳",
+    "stage": "m1",
+    "links": 2
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "7"
+  },
+  {
+   "name": "xingyuan",
+   "role": "算力路由算子（无状态寻址/标签匹配/水位分发/fallback切换，SRS-ROUTING-OPERATOR-001）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/xingyuan",
+   "core_file": true,
+   "test_files": [
+    "test_xingyuan.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "xingyuan",
+    "stage": "m1",
+    "role": "算力路由算子（无状态寻址/标签匹配/水位分发/fallback 切换）",
+    "srs": "SRS-ROUTING-OPERATOR-001"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "9"
+  },
+  {
+   "name": "xunheng",
+   "role": "资源水位巡检算子（配额水位探针/亏盈台账/越阈上报）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/xunheng",
+   "core_file": true,
+   "test_files": [
+    "test_quota_feed.py",
+    "test_xunheng.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "xunheng",
+    "stage": "m1",
+    "role": "资源水位巡检算子（配额水位探针/亏盈台账/越阈上报）",
+    "records": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "1"
+  },
+  {
+   "name": "guiyuan",
+   "role": "异构信号归一原语（统一令牌/跨硬件泛化，候选，灵感源：LingBot-Touch 触觉基础模型 2026-11-10）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/guiyuan",
+   "core_file": true,
+   "test_files": [
+    "test_guiyuan.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "guiyuan",
+    "role": "异构信号归一原语（统一令牌/跨硬件泛化）",
+    "stage": "candidate",
+    "sources": 0
+   },
+   "stage": "candidate",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "quchong",
+   "role": "哈希指纹去重分桶（流水线前置去重）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/quchong",
+   "core_file": true,
+   "test_files": [
+    "test_quchong.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "quchong",
+    "role": "哈希指纹去重分桶（流水线前置去重）",
+    "stage": "m1",
+    "buckets": [
+     "reject",
+     "av_local_only",
+     "dup_existing",
+     "fresh_image"
+    ]
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "4"
+  },
+  {
+   "name": "fenlei",
+   "role": "真值记录四类打标与 L1–L4 价值分级",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/fenlei",
+   "core_file": true,
+   "test_files": [
+    "test_fenlei.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "fenlei",
+    "role": "真值记录四类打标与 L1–L4 价值分级",
+    "stage": "m1",
+    "types": [
+     "rule",
+     "experience",
+     "fact",
+     "noise"
+    ],
+    "grades": [
+     "L1",
+     "L2",
+     "L3",
+     "L4"
+    ]
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "yizhi",
+   "role": "拓扑契约与算子索引一致性校验",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/yizhi",
+   "core_file": true,
+   "test_files": [
+    "test_yizhi.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "yizhi",
+    "role": "拓扑契约与算子索引一致性校验",
+    "stage": "m2",
+    "checks": [
+     "集合一致",
+     "悬挂标签",
+     "权限枚举",
+     "路由覆盖率"
+    ]
+   },
+   "stage": "m2",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "duizhang",
+   "role": "基线清单与现扫文件对账（新增/删除/变更）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/duizhang",
+   "core_file": true,
+   "test_files": [
+    "test_duizhang.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "duizhang",
+    "role": "基线清单与现扫文件对账（新增/删除/变更）",
+    "stage": "m2",
+    "statuses": [
+     "CONVERGED",
+     "DRIFT"
+    ]
+   },
+   "stage": "m2",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "piaoyi",
+   "role": "概念漂移度量与度量公理校验",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/piaoyi",
+   "core_file": true,
+   "test_files": [
+    "test_piaoyi.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "piaoyi",
+    "role": "概念漂移度量与度量公理校验（余弦不相似度 vs 欧氏弦距）",
+    "stage": "m2",
+    "axioms": [
+     "非负性",
+     "对称性",
+     "三角不等式"
+    ]
+   },
+   "stage": "m2",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "fanjian",
+   "role": "出口脱敏 / 镜像护盾（域内敏感词出仓前替换为域代号，台账只增不覆盖）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/fanjian",
+   "core_file": true,
+   "test_files": [
+    "test_fanjian.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "fanjian",
+    "role": "出口脱敏与镜像指纹，对外只见代号不可反推",
+    "stage": "m1",
+    "terms": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "paihang",
+   "role": "提案分级队列（要件核验+桶位归类，只排队不自裁自执）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/paihang",
+   "core_file": true,
+   "test_files": [
+    "test_paihang.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "paihang",
+    "role": "提案分级排队与要件核验，只归类不自裁",
+    "stage": "m1",
+    "queued": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "7"
+  },
+  {
+   "name": "guoyin",
+   "role": "因果锚点补桩（三元组+三段标签+孤立实体粗判，不可判定即 NOT_EVALUABLE）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/guoyin",
+   "core_file": true,
+   "test_files": [
+    "test_guoyin.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "guoyin",
+    "role": "因果三元组与三段标签静态补桩，不可判定即 NOT_EVALUABLE",
+    "stage": "m1",
+    "lessons": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "xiaolv",
+   "role": "适应度 Φ 回测（外部价值/成本聚合，数据缺失标 NOT_EVALUABLE）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/xiaolv",
+   "core_file": true,
+   "test_files": [
+    "test_xiaolv.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "xiaolv",
+    "role": "演化适应度 Φ 回测：外部价值/成本，缺失标 NOT_EVALUABLE",
+    "stage": "m1",
+    "runs": 0
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "rongduan",
+   "role": "红线熔断（权限/配额/资产保护/单源真值四类硬校验，命中即拒）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/rongduan",
+   "core_file": true,
+   "test_files": [
+    "test_rongduan.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "rongduan",
+    "role": "权限/配额/资产保护/单源真值四类红线硬校验，命中即拒",
+    "stage": "m2",
+    "checks": [
+     "permission",
+     "quota",
+     "asset_protect",
+     "single_source"
+    ]
+   },
+   "stage": "m2",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "fenliu",
+   "role": "置信分流（高危强制全量，按置信度 cache/hotpath/full）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/fenliu",
+   "core_file": true,
+   "test_files": [
+    "test_fenliu.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "fenliu",
+    "role": "高危任务强制全量；按置信度分流 cache/hotpath/full",
+    "stage": "m2",
+    "routes": [
+     "cache",
+     "hotpath",
+     "full",
+     "danger_force_full"
+    ]
+   },
+   "stage": "m2",
+   "tests_ok": true,
+   "tests_tail": "5"
+  },
+  {
+   "name": "pingfen",
+   "role": "稳态评分（自洽/溯源/可复用/冲突洁净四维加权百分制）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/pingfen",
+   "core_file": true,
+   "test_files": [
+    "test_pingfen.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "pingfen",
+    "role": "自洽/溯源/可复用/冲突洁净四维加权百分制评分",
+    "stage": "m1",
+    "dimensions": [
+     "自洽",
+     "溯源",
+     "可复用",
+     "冲突洁净"
+    ]
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "4"
+  },
+  {
+   "name": "zhaodan",
+   "role": "可复算判定（照胆T1-T5：判定入链/锚定/离线重放/归因）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/zhaodan",
+   "core_file": true,
+   "test_files": [
+    "test_zhaodan.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "zhaodan",
+    "role": "可复算判定（照胆T1-T5：判定入链/锚定/离线重放/归因）",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "8"
+  },
+  {
+   "name": "toumingdu",
+   "role": "透明度标尺机检（S1-S7：配置声明/逐题留痕/静默失败检测等）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/toumingdu",
+   "core_file": true,
+   "test_files": [
+    "test_toumingdu.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "toumingdu",
+    "role": "透明度标尺机检（S1-S7：配置声明/逐题留痕/静默失败检测等）",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "1"
+  },
+  {
+   "name": "aem",
+   "role": "元御AEM分级（A/E/M三轴定档+降档铁律+过程判据封顶）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/aem",
+   "core_file": true,
+   "test_files": [
+    "test_aem.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "aem",
+    "role": "元御AEM分级（A/E/M三轴定档+降档铁律+过程判据封顶）",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "7"
+  },
+  {
+   "name": "zhengfanhe",
+   "role": "正反合三关机检（行号复核/删AI味/四问绑事实）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/zhengfanhe",
+   "core_file": true,
+   "test_files": [
+    "test_zhengfanhe.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "zhengfanhe",
+    "role": "正反合三关机检（行号复核/删AI味/四问绑事实）",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "6"
+  },
+  {
+   "name": "duanrong",
+   "role": "推演栈分段熔断（分段快照、链式哈希、越限熔断）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/duanrong",
+   "core_file": true,
+   "test_files": [
+    "test_segment_fuse.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "duanrong",
+    "role": "推演栈分段熔断（分段快照、链式哈希、越限熔断）",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "4"
+  },
+  {
+   "name": "jinhua",
+   "role": "进化分支版本树（分支提交、版本树、负向回滚）",
+   "dir": "/home/runner/work/xuanji/xuanji/operators/jinhua",
+   "core_file": true,
+   "test_files": [
+    "test_evolution_tree.py"
+   ],
+   "import_ok": true,
+   "import_note": null,
+   "describe": {
+    "name": "jinhua",
+    "role": "进化分支版本树（分支提交、版本树、负向回滚）",
+    "stage": "m1"
+   },
+   "stage": "m1",
+   "tests_ok": true,
+   "tests_tail": "5"
+  }
+ ],
+ "xuangui": {
+  "name": "xuangui",
+  "dir": "./xuangui",
+  "role": "验签回执三件套（谱册原型示范）",
+  "exists": false
+ },
+ "suite": {
+  "ok": true,
+  "tail": "4"
+ }
+}
