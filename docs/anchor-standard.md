@@ -63,6 +63,6 @@ Upstream attribution unchanged (see About and NOTICE); the anchor asserts preser
 
 ## 五、自稿自审记录（2026-12-01）
 
-- 正面：①收编仓只打标准锚、NOTICE/致谢/README 一律不动，上游归属零风险；②append-only+登记册+raw 核验，可复算可回滚；③复用收编装修批量管线（11-29 七十四仓先例），执行成本低；④canonical 正源优先，与紫薇天心令及 README 既有防伪口径一致。
+- 正面：①收编仓只打标准锚、NOTICE/致谢/README 一律不动，上游归属零风险；②append-only+登记册+raw 核验，可复算可回滚；③复用收编装修批量管线（11-29 七十四仓先例），执行成本低；④canonical 正源优先，与紫微天心令及 README 既有防伪口径一致。
 - 反面与处置：①非 main 分支与 .gitignore 拦截——脚本继承 fitout 经验（symbolic-ref 取分支、add -f）；②锚行用英文——对外受众为国际开发者，About 段已有保存性质说明，不再加长；③四阵地格式差异——本期只动 GitHub 端，其余阵地下一批候令；④批量推送触发 CI——收编仓多数无 CI，先例全绿，无新增风险。
 - 结论：通过，随稿留档，准予入仓。
