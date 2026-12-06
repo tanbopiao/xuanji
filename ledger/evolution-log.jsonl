@@ -6,3 +6,4 @@
 {"ts": "2026-12-04T10:48:51+08:00", "operators": 37, "green": 37, "suite_ok": true, "gaps": 0}
 {"ts": "2026-12-05T03:03:42+08:00", "operators": 37, "green": 37, "suite_ok": true, "gaps": 0}
 {"ts": "2026-12-06T02:43:14+08:00", "operators": 37, "green": 37, "suite_ok": true, "gaps": 0}
+{"ts": "2026-12-06T20:43:00+08:00", "kind": "luoshu-landing", "summary": "洛书仓首版入 main（d1b6f02）：守中架构四条结构律、九位定编、四项指标实测标定、十条不变量正本化，自治内核定名元极恒一；八组测试全绿，只增不覆盖", "commit": "d1b6f02", "ruled_by": "灵光代行裁决（中五位，12-06 用户令）"}
