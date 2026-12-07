@@ -399,3 +399,10 @@ python3 kernel/evolution.py patrol
 ## 许可
 
 代码 Apache-2.0；评测数据 CC-BY-4.0。
+
+<!-- PORTAL:START (auto portal links, do not remove) -->
+
+---
+
+<p align="center">🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope 作品页</a></p>
+<!-- PORTAL:END -->
