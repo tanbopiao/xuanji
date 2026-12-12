@@ -7,6 +7,7 @@
 > 🤖 机器可读入口：仓库地图见 [llms.txt](llms.txt)，结构化清单见 [catalog.json](catalog.json)，智能体共建指引见 [AGENTS.md](AGENTS.md)。
 
 ## 官方阵地（锚定互跳）
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 
 | 阵地 | 地址 |
 |---|---|
