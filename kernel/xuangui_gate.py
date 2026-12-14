@@ -322,13 +322,15 @@ def _is_secret_file(path):
     return path.lower().endswith(SECRET_FILE_EXTENSIONS)
 
 
-def _repo_internal_modules(repo_root):
+def _repo_internal_modules(repo_root, extra=()):
     """收集仓库内部可导入的顶层模块名：顶层 .py 文件、顶层目录及其一级子目录/子模块。
 
     仓库内部模块（如 operators/toumingdu 经 sys.path 注入后 import toumingdu）
     按仓库内路径存在性放行，不算第三方依赖。
+    extra 为提案同批新增、合并前尚不在 main 工作树的同目录兄弟模块名
+    （2026-12-14 每周生长班补）：仅用于放行提案自身携带的模块，不扩大放行范围。
     """
-    internal = set()
+    internal = set(extra)
     try:
         entries = os.listdir(repo_root)
     except OSError:
@@ -349,18 +351,19 @@ def _repo_internal_modules(repo_root):
     return internal
 
 
-def _nonstdlib_imports(py_source, repo_root):
+def _nonstdlib_imports(py_source, repo_root, extra_internal=()):
     """解析 Python 源码 import，返回非标准库且非仓库内部模块的顶层模块名。
 
     纯标准库依赖纪律的自动化：sys.stdlib_module_names 判标准库；仓库内路径
     存在性判内部模块；`from .` 相对导入跳过；语法错误返回空（由测试关兜底）。
+    extra_internal 为提案同批新增的同目录兄弟模块名，一并按内部模块放行。
     """
     import ast  # 标准库
     try:
         tree = ast.parse(py_source)
     except SyntaxError:
         return []
-    internal = _repo_internal_modules(repo_root)
+    internal = _repo_internal_modules(repo_root, extra_internal)
     bad = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -432,7 +435,11 @@ def check_compliance(branch):
         c = _git("show", "%s:%s" % (branch, path))
         if c.returncode != 0:
             continue
-        bad = _nonstdlib_imports(c.stdout, ROOT)
+        # 提案同批新增的同目录兄弟模块（合并前不在 main 工作树）按内部模块放行，
+        # 避免把提案自身携带的模块误判为第三方依赖（2026-12-14 每周生长班补）。
+        siblings = {os.path.basename(p)[:-3] for p in added_py
+                    if os.path.dirname(p) == os.path.dirname(path)}
+        bad = _nonstdlib_imports(c.stdout, ROOT, extra_internal=siblings)
         if bad:
             hits.append("第三方依赖（%s）：%s" % ("、".join(bad[:3]), path))
     for path in _ai_media_unlabeled_paths(added_paths, all_paths):
