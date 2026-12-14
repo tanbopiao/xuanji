@@ -156,8 +156,8 @@ def patrol():
     xu = {"name": "xuangui", "dir": XUANGUI_PATH, "role": "验签回执三件套（谱册原型示范）"}
     xu["exists"] = os.path.isdir(XUANGUI_PATH)
     if xu["exists"]:
-        # 玄圭用自己的目录作 cwd，其相对导入才能解析
-        ok, tail = run_tests(XUANGUI_PATH, cwd=XUANGUI_PATH)
+        # 玄圭用例已按 __file__ 自定位（2026-12-07 落位修正），从总仓根收集即可
+        ok, tail = run_tests(XUANGUI_PATH)
         xu["tests_ok"] = ok
         xu["tests_tail"] = tail
     report["xuangui"] = xu
