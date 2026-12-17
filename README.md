@@ -406,7 +406,7 @@ python3 kernel/evolution.py patrol
 # 1. 安装
 git clone https://github.com/tanbopiao/xuanji.git && cd xuanji
 
-# 3. 验证（从源码克隆本仓后）
+# 2. 验证（从源码克隆本仓后）
 # 见 README 快速开始
 ```
 
