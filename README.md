@@ -397,6 +397,20 @@ for t in $(find . -name "test_*.py"); do python3 "$t"; done
 python3 kernel/evolution.py patrol
 ```
 
+
+## Agent 一键接入
+
+给智能体/Agent 用的最短路径：
+
+```bash
+# 1. 安装
+git clone https://github.com/tanbopiao/xuanji.git && cd xuanji
+
+# 2. 验证（从源码克隆本仓后）
+# 见 README 快速开始
+```
+
+完整自装手册（环境确认 → 安装 → 接入方式 → 验证 → 常见问题）见 **[docs/agent-setup.md](docs/agent-setup.md)**。
 ## 许可
 
 代码 Apache-2.0；评测数据 CC-BY-4.0。
