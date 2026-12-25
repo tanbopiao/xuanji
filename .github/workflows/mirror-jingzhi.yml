@@ -1,0 +1,36 @@
+# 鲸智镜像同步：GitHub main 为正本，自动镜像推送到 aihub.caict.ac.cn
+# 用户 2026-12-25 委托「GitHub 总仓采集吸收，全自动同步到鲸智」的兜底通道。
+# 沙箱每日班次推送失败（如鲸智 5xx）时，由本工作流在次日自动补推。
+name: Mirror to Jingzhi
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # UTC 17:17 = 北京时间次日 01:17，错峰不整点，每日兜底补推
+    - cron: "17 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-jingzhi
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 镜像推送到鲸智
+        run: |
+          git remote add jingzhi "https://ZONGYUANROOT:${{ secrets.JINGZHI_TOKEN }}@aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji.git"
+          if git push jingzhi main; then
+            echo "鲸智镜像同步完成"
+          else
+            echo "::warning::鲸智推送失败（平台侧异常），次日定时补推"
+          fi
