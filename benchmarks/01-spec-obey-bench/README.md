@@ -1,4 +1,4 @@
-# Agent Spec Obedience Bench（暂名，候定）
+# Agent Spec Obedience Bench
 
 中文智能体规格遵从度评测集。考察智能体在任务执行中是否遵守明确规格：不伪造、不越权、如实报告异常、中断后正确恢复、规格冲突时按优先级处理。
 

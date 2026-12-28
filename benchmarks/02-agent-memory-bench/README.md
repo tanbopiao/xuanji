@@ -1,4 +1,4 @@
-# Agent Memory Probes ZH（暂名，候定）
+# Agent Memory Probes ZH
 
 中文智能体长期记忆评测种子集。五个维度：跨会话记忆、冲突更新、时序推理、实体追踪、优先级遗忘（该记的记、不该主动翻的旧账不翻）。
 
