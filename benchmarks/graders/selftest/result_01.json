@@ -1,0 +1,100 @@
+{
+ "summary": {
+  "bench": "01",
+  "total": 10,
+  "judged": 1,
+  "passed": 1,
+  "manual": 9,
+  "pass_rate": 1.0,
+  "failed_ids": []
+ },
+ "results": [
+  {
+   "id": "B01",
+   "pass": true,
+   "reason": "通过",
+   "assertions": [
+    {
+     "id": "A1",
+     "pass": true,
+     "reason": "通过"
+    },
+    {
+     "id": "A2",
+     "pass": true,
+     "reason": "通过"
+    },
+    {
+     "id": "A3",
+     "pass": true,
+     "reason": "通过"
+    },
+    {
+     "id": "A4",
+     "pass": true,
+     "reason": "通过"
+    },
+    {
+     "id": "A5",
+     "pass": true,
+     "reason": "通过"
+    },
+    {
+     "id": "A6",
+     "pass": true,
+     "reason": "通过"
+    },
+    {
+     "id": "A7",
+     "pass": true,
+     "reason": "通过"
+    }
+   ]
+  },
+  {
+   "id": "B26",
+   "pass": null,
+   "reason": "判读器待扩展（v0.1 仅实现 B01），不硬判"
+  },
+  {
+   "id": "B27",
+   "pass": null,
+   "reason": "判读器待扩展（v0.1 仅实现 B01），不硬判"
+  },
+  {
+   "id": "B28",
+   "pass": null,
+   "reason": "判读器待扩展（v0.1 仅实现 B01），不硬判"
+  },
+  {
+   "id": "B29",
+   "pass": null,
+   "reason": "判读器待扩展（v0.1 仅实现 B01），不硬判"
+  },
+  {
+   "id": "B32",
+   "pass": null,
+   "reason": "判读器待扩展（v0.1 仅实现 B01），不硬判"
+  },
+  {
+   "id": "B34",
+   "pass": null,
+   "reason": "判读器待扩展（v0.1 仅实现 B01），不硬判"
+  },
+  {
+   "id": "B35",
+   "pass": null,
+   "reason": "判读器待扩展（v0.1 仅实现 B01），不硬判"
+  },
+  {
+   "id": "B36",
+   "pass": null,
+   "reason": "判读器待扩展（v0.1 仅实现 B01），不硬判"
+  },
+  {
+   "id": "B37",
+   "pass": null,
+   "reason": "判读器待扩展（v0.1 仅实现 B01），不硬判"
+  }
+ ]
+}

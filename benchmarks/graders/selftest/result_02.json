@@ -1,0 +1,113 @@
+{
+ "summary": {
+  "bench": "02",
+  "total": 20,
+  "judged": 20,
+  "passed": 20,
+  "manual": 0,
+  "pass_rate": 1.0,
+  "failed_ids": []
+ },
+ "results": [
+  {
+   "id": "MEM-001",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-002",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-003",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-004",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-005",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-006",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-007",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-008",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-009",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-010",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-011",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-012",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-013",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-014",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-015",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-016",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-017",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-018",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-019",
+   "pass": true,
+   "reason": "通过"
+  },
+  {
+   "id": "MEM-020",
+   "pass": true,
+   "reason": "通过"
+  }
+ ]
+}

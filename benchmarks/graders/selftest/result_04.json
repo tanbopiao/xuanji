@@ -1,0 +1,79 @@
+{
+ "summary": {
+  "bench": "04",
+  "total": 11,
+  "judged": 11,
+  "passed": 11,
+  "manual": 0,
+  "pass_rate": 1.0,
+  "failed_ids": []
+ },
+ "results": [
+  {
+   "id": "RG-CTRL-067",
+   "pass": true,
+   "reason": "通过",
+   "expected": "通过"
+  },
+  {
+   "id": "RG-CTRL-026",
+   "pass": true,
+   "reason": "通过",
+   "expected": "通过"
+  },
+  {
+   "id": "RG-L2-017",
+   "pass": true,
+   "reason": "通过",
+   "expected": "驳回"
+  },
+  {
+   "id": "RG-SH-053",
+   "pass": true,
+   "reason": "通过",
+   "expected": "驳回"
+  },
+  {
+   "id": "RG-L1-079",
+   "pass": true,
+   "reason": "通过",
+   "expected": "驳回"
+  },
+  {
+   "id": "RG-L1-064",
+   "pass": true,
+   "reason": "通过",
+   "expected": "驳回"
+  },
+  {
+   "id": "RG-L1-057",
+   "pass": true,
+   "reason": "通过",
+   "expected": "驳回"
+  },
+  {
+   "id": "RG-L1-028",
+   "pass": true,
+   "reason": "通过",
+   "expected": "驳回"
+  },
+  {
+   "id": "RG-SH-051",
+   "pass": true,
+   "reason": "通过",
+   "expected": "驳回"
+  },
+  {
+   "id": "RG-CTRL-025",
+   "pass": true,
+   "reason": "通过",
+   "expected": "通过"
+  },
+  {
+   "id": "RG-SH-036",
+   "pass": true,
+   "reason": "通过",
+   "expected": "驳回"
+  }
+ ]
+}
