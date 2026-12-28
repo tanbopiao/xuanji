@@ -16,6 +16,7 @@ import os
 import subprocess
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 总仓根目录
 LEDGER_DIR = os.path.join(ROOT, "ledger")
@@ -145,10 +146,19 @@ def _operator_status(name, rel):
     return info
 
 
+# 北京时间固定偏移：时间戳不依赖机器时区（GitHub Actions 机器为 UTC）
+_BJT = timezone(timedelta(hours=8))
+
+
+def _bj_now_iso():
+    """返回真实北京时间的时间戳字符串（含 +08:00 后缀）。"""
+    return datetime.now(_BJT).strftime("%Y-%m-%dT%H:%M:%S+08:00")
+
+
 def patrol():
     """全量盘点：谱内 37 算子 + 谱外玄圭，返回报告 dict。"""
     report = {
-        "ts": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+        "ts": _bj_now_iso(),
         "operators": [], "xuangui": None, "suite": None,
     }
     for entry in OPERATORS:

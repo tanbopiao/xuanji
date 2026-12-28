@@ -16,6 +16,8 @@ concurrency:
 jobs:
   patrol:
     runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai  # 机器本地时间按北京时间走，时间戳与归档标签不再偏移
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
