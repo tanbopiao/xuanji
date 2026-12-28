@@ -37,7 +37,7 @@
 
 ```text
 xuanji/
-├── operators/   # 37 个算子（各带单测，口径见 SSOT.md）
+├── operators/   # 38 个算子（各带单测，口径见 SSOT.md）
 ├── kernel/      # 总控进化轮（盘点/测试/缺口/快照）
 ├── mcp/         # 只读三窗 MCP 服务
 ├── docs/        # 拓扑、裁决、账本文档与脱敏对照表

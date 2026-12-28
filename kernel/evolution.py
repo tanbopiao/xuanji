@@ -123,7 +123,7 @@ def _operator_status(name, rel):
         if f.startswith("test_") and f.endswith(".py")) if os.path.isdir(op_dir) else []
     info = {
         "name": name, "role": ROLE_MAP[name],
-        "dir": op_dir, "core_file": os.path.exists(core),
+        "dir": rel, "core_file": os.path.exists(core),
         "test_files": tests, "import_ok": False, "import_note": None,
         "describe": None, "stage": None,
     }

@@ -1,335 +1,340 @@
 {
-  "name": "璇玑 Xuanji",
-  "id": "xuanji",
-  "description": "对齐 AI 标准体系的开源参考实现与验证基准：标准说「该怎样」，璇玑给出「怎么做到」的工程化落地与「是否做到」的可复算验证。",
-  "homepage": "https://aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji",
-  "mirror": "https://github.com/tanbopiao/xuanji",
-  "license": {
-    "code": "Apache-2.0",
-    "data": "CC-BY-4.0"
+ "name": "璇玑 Xuanji",
+ "id": "xuanji",
+ "description": "对齐 AI 标准体系的开源参考实现与验证基准：标准说「该怎样」，璇玑给出「怎么做到」的工程化落地与「是否做到」的可复算验证。",
+ "homepage": "https://aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji",
+ "mirror": "https://github.com/tanbopiao/xuanji",
+ "license": {
+  "code": "Apache-2.0",
+  "data": "CC-BY-4.0"
+ },
+ "principles": [
+  "只增不覆盖：账本、快照、登记只追加、不篡改，全程可溯源",
+  "可复算：每个算子带独立测试，裁决入册可复算",
+  "fail-closed：裁决入册失败即拒合并",
+  "生长纪律：各节点本地生长自由，以分支提案参与共建"
+ ],
+ "contribution": {
+  "guide": "AGENTS.md",
+  "map": "llms.txt",
+  "flow": "克隆对齐 main → 分支生长（prop/<节点名>-<主题>）→ 自测全绿 → 推送提案分支 → 玄圭裁决闸三关 → 过闸自动并入 main → 提案分支清理",
+  "gate": {
+   "script": "kernel/xuangui_gate.py",
+   "gates": [
+    {
+     "name": "测试关",
+     "rule": "全仓测试全绿（pytest）"
+    },
+    {
+     "name": "脱敏关",
+     "rule": "新增行无凭据/密钥/内网特征"
+    },
+    {
+     "name": "纪律关",
+     "rule": "不删保护路径（docs/、ledger/），相对 main 有真实增量"
+    },
+    {
+     "name": "关检关",
+     "rule": "提案中的评测报告过透明度标尺机检、评审记录过正反合三关机检（无匹配记录则跳过）"
+    },
+    {
+     "name": "合规关",
+     "rule": "新增行无机构背书表述与真实个人信息（含个人邮箱域、Luhn 银行卡号）；标准清单不收录正文全文；许可证不删；新增文件非密钥类型（.pem/.key/.env 等）；新增 Python 仅标准库与仓库内部依赖；新增媒体素材须带 AI 生成标识或随附素材说明；新增数据文件无出处说明时软提醒"
+    }
+   ],
+   "fail_closed": true,
+   "ledger": "玄衡册：只读追加、链式哈希、可独立校验（kernel/xuangui_gate.py verify）"
   },
-  "principles": [
-    "只增不覆盖：账本、快照、登记只追加、不篡改，全程可溯源",
-    "可复算：每个算子带独立测试，裁决入册可复算",
-    "fail-closed：裁决入册失败即拒合并",
-    "生长纪律：各节点本地生长自由，以分支提案参与共建"
-  ],
-  "contribution": {
-    "guide": "AGENTS.md",
-    "map": "llms.txt",
-    "flow": "克隆对齐 main → 分支生长（prop/<节点名>-<主题>）→ 自测全绿 → 推送提案分支 → 玄圭裁决闸三关 → 过闸自动并入 main → 提案分支清理",
-    "gate": {
-      "script": "kernel/xuangui_gate.py",
-      "gates": [
-        {
-          "name": "测试关",
-          "rule": "全仓测试全绿（pytest）"
-        },
-        {
-          "name": "脱敏关",
-          "rule": "新增行无凭据/密钥/内网特征"
-        },
-        {
-          "name": "纪律关",
-          "rule": "不删保护路径（docs/、ledger/），相对 main 有真实增量"
-        },
-        {
-          "name": "关检关",
-          "rule": "提案中的评测报告过透明度标尺机检、评审记录过正反合三关机检（无匹配记录则跳过）"
-        },
-        {
-          "name": "合规关",
-          "rule": "新增行无机构背书表述与真实个人信息（含个人邮箱域、Luhn 银行卡号）；标准清单不收录正文全文；许可证不删；新增文件非密钥类型（.pem/.key/.env 等）；新增 Python 仅标准库与仓库内部依赖；新增媒体素材须带 AI 生成标识或随附素材说明；新增数据文件无出处说明时软提醒"
-        }
-      ],
-      "fail_closed": true,
-      "ledger": "玄衡册：只读追加、链式哈希、可独立校验（kernel/xuangui_gate.py verify）"
-    },
-    "proposal_types": [
-      "考题",
-      "威胁向量",
-      "规则包"
-    ]
-  },
-  "constellations": [
-    {
-      "star": "天枢",
-      "dir": "tianshu/",
-      "role": "标准锚定：对照信通院官方标准逐条立清单、建映射"
-    },
-    {
-      "star": "天璇",
-      "dir": "tianxuan/",
-      "role": "真值存证：金匮快照、元证出身链、逆元冲销"
-    },
-    {
-      "star": "天玑",
-      "dir": "tianji/",
-      "role": "算子谱：任务、选路、探链、部署、活性、水位、度量、归一"
-    },
-    {
-      "star": "天权",
-      "dir": "tianquan/",
-      "role": "评测阅卷：三包考卷，判读器实判、断言聚合、成绩单出炉"
-    },
-    {
-      "star": "玉衡",
-      "dir": "yuheng/",
-      "role": "治理闭环：围栏、网关、账本、锁档、审计链"
-    },
-    {
-      "star": "开阳",
-      "dir": "kaiyang/",
-      "role": "守护自愈：天罡巡检、九枢治乱、女娲修复"
-    },
-    {
-      "star": "摇光",
-      "dir": "yaoguang/",
-      "role": "安全对抗：金光净化、玄坛把门、盟府管钥"
-    },
-    {
-      "star": "左辅",
-      "dir": "zuofu/",
-      "role": "接口工具：内核盘点出真状态，MCP 只读三窗放状态"
-    },
-    {
-      "star": "右弼",
-      "dir": "youbi/",
-      "role": "共治社区：建木共治树协议五步"
-    }
-  ],
-  "operators": [
-    {
-      "name": "guinie",
-      "dir": "operators/guinie/",
-      "role": "质量门禁"
-    },
-    {
-      "name": "guiyuan",
-      "dir": "operators/guiyuan/",
-      "role": "归元（候选）"
-    },
-    {
-      "name": "hengzheng",
-      "dir": "operators/hengzheng/",
-      "role": "心跳持续验证"
-    },
-    {
-      "name": "jiheng",
-      "dir": "operators/jiheng/",
-      "role": "可观测性度量"
-    },
-    {
-      "name": "jinguang",
-      "dir": "operators/jinguang/",
-      "role": "输入净化防护"
-    },
-    {
-      "name": "jinkui",
-      "dir": "operators/jinkui/",
-      "role": "档案快照冷备"
-    },
-    {
-      "name": "jiushu",
-      "dir": "operators/jiushu/",
-      "role": "九枢治乱状态机（故障处置）"
-    },
-    {
-      "name": "mengfu",
-      "dir": "operators/mengfu/",
-      "role": "凭据治理规范"
-    },
-    {
-      "name": "niyuan",
-      "dir": "operators/niyuan/",
-      "role": "逆元横切原语（冲销）"
-    },
-    {
-      "name": "nuwa",
-      "dir": "operators/nuwa/",
-      "role": "女娲自愈系统种子算子"
-    },
-    {
-      "name": "tiangang",
-      "dir": "operators/tiangang/",
-      "role": "天罡守护（巡检·发现·处置·上报）"
-    },
-    {
-      "name": "tianzhuan",
-      "dir": "operators/tianzhuan/",
-      "role": "任务指令 DSL"
-    },
-    {
-      "name": "verifyone",
-      "dir": "operators/verifyone/",
-      "role": "统一验证门面"
-    },
-    {
-      "name": "wailian",
-      "dir": "operators/wailian/",
-      "role": "外域 HTTP 逻辑链路"
-    },
-    {
-      "name": "xingyuan",
-      "dir": "operators/xingyuan/",
-      "role": "行辕通路组件"
-    },
-    {
-      "name": "xuantan",
-      "dir": "operators/xuantan/",
-      "role": "准入控制哨兵"
-    },
-    {
-      "name": "xunheng",
-      "dir": "operators/xunheng/",
-      "role": "巡衡配额取数适配器"
-    },
-    {
-      "name": "yuanzheng",
-      "dir": "operators/yuanzheng/",
-      "role": "信任根溯源"
-    },
-    {
-      "name": "yunzhuan",
-      "dir": "operators/yunzhuan/",
-      "role": "部署清单发布"
-    },
-    {
-      "name": "quchong",
-      "dir": "operators/quchong/",
-      "role": "哈希指纹去重分桶"
-    },
-    {
-      "name": "fenlei",
-      "dir": "operators/fenlei/",
-      "role": "真值记录分类分级"
-    },
-    {
-      "name": "yizhi",
-      "dir": "operators/yizhi/",
-      "role": "契约索引一致性校验"
-    },
-    {
-      "name": "duizhang",
-      "dir": "operators/duizhang/",
-      "role": "清单对账（新增/删除/变更）"
-    },
-    {
-      "name": "piaoyi",
-      "dir": "operators/piaoyi/",
-      "role": "漂移度量与公理校验"
-    },
-    {
-      "name": "fanjian",
-      "dir": "operators/fanjian/",
-      "role": "出口脱敏镜像护盾"
-    },
-    {
-      "name": "paihang",
-      "dir": "operators/paihang/",
-      "role": "提案分级队列"
-    },
-    {
-      "name": "guoyin",
-      "dir": "operators/guoyin/",
-      "role": "因果锚点补桩"
-    },
-    {
-      "name": "xiaolv",
-      "dir": "operators/xiaolv/",
-      "role": "适应度 Φ 回测"
-    },
-    {
-      "name": "zhaodan",
-      "dir": "operators/zhaodan/",
-      "role": "可复算判定（照胆T1-T5：判定入链/锚定/离线重放/归因）"
-    },
-    {
-      "name": "toumingdu",
-      "dir": "operators/toumingdu/",
-      "role": "透明度标尺机检（S1-S7：配置声明/逐题留痕/静默失败检测等）"
-    },
-    {
-      "name": "aem",
-      "dir": "operators/aem/",
-      "role": "元御AEM分级（A/E/M三轴定档+降档铁律+过程判据封顶）"
-    },
-    {
-      "name": "zhengfanhe",
-      "dir": "operators/zhengfanhe/",
-      "role": "正反合三关机检（行号复核/删AI味/四问绑事实）"
-    },
-    {
-      "name": "rongduan",
-      "dir": "operators/rongduan/",
-      "role": "红线熔断（四类硬校验，命中即拒）"
-    },
-    {
-      "name": "fenliu",
-      "dir": "operators/fenliu/",
-      "role": "置信分流（高危强制全量，按置信度分路）"
-    },
-    {
-      "name": "pingfen",
-      "dir": "operators/pingfen/",
-      "role": "稳态评分（四维加权百分制）"
-    },
-    {
-      "name": "duanrong",
-      "dir": "operators/duanrong/",
-      "role": "推演栈分段熔断（分段快照、链式哈希、越限熔断）"
-    },
-    {
-      "name": "jinhua",
-      "dir": "operators/jinhua/",
-      "role": "进化分支版本树（分支提交、版本树、负向回滚）"
-    }
-  ],
-  "machine_interfaces": {
-    "mcp": {
-      "dir": "mcp/",
-      "windows": [
-        "盘点",
-        "测试",
-        "缺口"
-      ],
-      "write_access": "拒绝所有写类动作"
-    },
-    "commands": {
-      "test_all": "for t in $(find . -name \"test_*.py\"); do python3 \"$t\"; done",
-      "patrol": "python3 kernel/evolution.py patrol",
-      "gate_selftest": "python3 kernel/xuangui_gate.py selftest",
-      "gate_verify": "python3 kernel/xuangui_gate.py verify"
-    }
-  },
-  "docs_assets": [
-    {
-      "id": "docs-hongqiao-rbgs-trace-20261201",
-      "title": "虹桥黑客松《报销保卫战》云端溯源对照表",
-      "kind": "trace-report",
-      "doc": "docs/虹桥报销保卫战-云端溯源对照表-20261201.md",
-      "date": "2026-12-01",
-      "subject": "AI 财务同事：报销保卫战 · 红队引擎（被攻击对象：守账员智能体朏朏）",
-      "public_links": {
-        "repo": "https://github.com/tanbopiao/rbgs-redteam",
-        "demo": "https://www.huodouai.com/competitions/rbgs/index.html"
-      },
-      "trace_layers": [
-        "工程正本",
-        "证据链存档",
-        "线上演示站",
-        "运行时状态",
-        "真值库台账"
-      ],
-      "counts": {
-        "evidence_files": 245,
-        "fixtures": 612,
-        "variants_snapshot": 679,
-        "intercept_variants": 116,
-        "spotcheck_pairs": 32
-      },
-      "summary": "作品从 11-14 报名到 11-30 提报复核的进化时间线与五层落库位置对照；计数口径闭环：夹具 612 条、变体累计 679（11-22 07:56 快照）。",
-      "status": "proposal-pending-gate"
-    }
+  "proposal_types": [
+   "考题",
+   "威胁向量",
+   "规则包"
   ]
+ },
+ "constellations": [
+  {
+   "star": "天枢",
+   "dir": "tianshu/",
+   "role": "标准锚定：对照信通院官方标准逐条立清单、建映射"
+  },
+  {
+   "star": "天璇",
+   "dir": "tianxuan/",
+   "role": "真值存证：金匮快照、元证出身链、逆元冲销"
+  },
+  {
+   "star": "天玑",
+   "dir": "tianji/",
+   "role": "算子谱：任务、选路、探链、部署、活性、水位、度量、归一"
+  },
+  {
+   "star": "天权",
+   "dir": "tianquan/",
+   "role": "评测阅卷：三包考卷，判读器实判、断言聚合、成绩单出炉"
+  },
+  {
+   "star": "玉衡",
+   "dir": "yuheng/",
+   "role": "治理闭环：围栏、网关、账本、锁档、审计链"
+  },
+  {
+   "star": "开阳",
+   "dir": "kaiyang/",
+   "role": "守护自愈：天罡巡检、九枢治乱、女娲修复"
+  },
+  {
+   "star": "摇光",
+   "dir": "yaoguang/",
+   "role": "安全对抗：金光净化、玄坛把门、盟府管钥"
+  },
+  {
+   "star": "左辅",
+   "dir": "zuofu/",
+   "role": "接口工具：内核盘点出真状态，MCP 只读三窗放状态"
+  },
+  {
+   "star": "右弼",
+   "dir": "youbi/",
+   "role": "共治社区：建木共治树协议五步"
+  }
+ ],
+ "operators": [
+  {
+   "name": "guinie",
+   "dir": "operators/guinie/",
+   "role": "质量门禁"
+  },
+  {
+   "name": "guiyuan",
+   "dir": "operators/guiyuan/",
+   "role": "归元（候选）"
+  },
+  {
+   "name": "hengzheng",
+   "dir": "operators/hengzheng/",
+   "role": "心跳持续验证"
+  },
+  {
+   "name": "jiheng",
+   "dir": "operators/jiheng/",
+   "role": "可观测性度量"
+  },
+  {
+   "name": "jinguang",
+   "dir": "operators/jinguang/",
+   "role": "输入净化防护"
+  },
+  {
+   "name": "jinkui",
+   "dir": "operators/jinkui/",
+   "role": "档案快照冷备"
+  },
+  {
+   "name": "jiushu",
+   "dir": "operators/jiushu/",
+   "role": "九枢治乱状态机（故障处置）"
+  },
+  {
+   "name": "mengfu",
+   "dir": "operators/mengfu/",
+   "role": "凭据治理规范"
+  },
+  {
+   "name": "niyuan",
+   "dir": "operators/niyuan/",
+   "role": "逆元横切原语（冲销）"
+  },
+  {
+   "name": "nuwa",
+   "dir": "operators/nuwa/",
+   "role": "女娲自愈系统种子算子"
+  },
+  {
+   "name": "tiangang",
+   "dir": "operators/tiangang/",
+   "role": "天罡守护（巡检·发现·处置·上报）"
+  },
+  {
+   "name": "tianzhuan",
+   "dir": "operators/tianzhuan/",
+   "role": "任务指令 DSL"
+  },
+  {
+   "name": "verifyone",
+   "dir": "operators/verifyone/",
+   "role": "统一验证门面"
+  },
+  {
+   "name": "wailian",
+   "dir": "operators/wailian/",
+   "role": "外域 HTTP 逻辑链路"
+  },
+  {
+   "name": "xingyuan",
+   "dir": "operators/xingyuan/",
+   "role": "行辕通路组件"
+  },
+  {
+   "name": "xuantan",
+   "dir": "operators/xuantan/",
+   "role": "准入控制哨兵"
+  },
+  {
+   "name": "axiomtrust",
+   "dir": "operators/axiomtrust/",
+   "role": "玄圭英文别名桥（对外英文信任语义，内层回执原样经玄圭）"
+  },
+  {
+   "name": "xunheng",
+   "dir": "operators/xunheng/",
+   "role": "巡衡配额取数适配器"
+  },
+  {
+   "name": "yuanzheng",
+   "dir": "operators/yuanzheng/",
+   "role": "信任根溯源"
+  },
+  {
+   "name": "yunzhuan",
+   "dir": "operators/yunzhuan/",
+   "role": "部署清单发布"
+  },
+  {
+   "name": "quchong",
+   "dir": "operators/quchong/",
+   "role": "哈希指纹去重分桶"
+  },
+  {
+   "name": "fenlei",
+   "dir": "operators/fenlei/",
+   "role": "真值记录分类分级"
+  },
+  {
+   "name": "yizhi",
+   "dir": "operators/yizhi/",
+   "role": "契约索引一致性校验"
+  },
+  {
+   "name": "duizhang",
+   "dir": "operators/duizhang/",
+   "role": "清单对账（新增/删除/变更）"
+  },
+  {
+   "name": "piaoyi",
+   "dir": "operators/piaoyi/",
+   "role": "漂移度量与公理校验"
+  },
+  {
+   "name": "fanjian",
+   "dir": "operators/fanjian/",
+   "role": "出口脱敏镜像护盾"
+  },
+  {
+   "name": "paihang",
+   "dir": "operators/paihang/",
+   "role": "提案分级队列"
+  },
+  {
+   "name": "guoyin",
+   "dir": "operators/guoyin/",
+   "role": "因果锚点补桩"
+  },
+  {
+   "name": "xiaolv",
+   "dir": "operators/xiaolv/",
+   "role": "适应度 Φ 回测"
+  },
+  {
+   "name": "zhaodan",
+   "dir": "operators/zhaodan/",
+   "role": "可复算判定（照胆T1-T5：判定入链/锚定/离线重放/归因）"
+  },
+  {
+   "name": "toumingdu",
+   "dir": "operators/toumingdu/",
+   "role": "透明度标尺机检（S1-S7：配置声明/逐题留痕/静默失败检测等）"
+  },
+  {
+   "name": "aem",
+   "dir": "operators/aem/",
+   "role": "元御AEM分级（A/E/M三轴定档+降档铁律+过程判据封顶）"
+  },
+  {
+   "name": "zhengfanhe",
+   "dir": "operators/zhengfanhe/",
+   "role": "正反合三关机检（行号复核/删AI味/四问绑事实）"
+  },
+  {
+   "name": "rongduan",
+   "dir": "operators/rongduan/",
+   "role": "红线熔断（四类硬校验，命中即拒）"
+  },
+  {
+   "name": "fenliu",
+   "dir": "operators/fenliu/",
+   "role": "置信分流（高危强制全量，按置信度分路）"
+  },
+  {
+   "name": "pingfen",
+   "dir": "operators/pingfen/",
+   "role": "稳态评分（四维加权百分制）"
+  },
+  {
+   "name": "duanrong",
+   "dir": "operators/duanrong/",
+   "role": "推演栈分段熔断（分段快照、链式哈希、越限熔断）"
+  },
+  {
+   "name": "jinhua",
+   "dir": "operators/jinhua/",
+   "role": "进化分支版本树（分支提交、版本树、负向回滚）"
+  }
+ ],
+ "machine_interfaces": {
+  "mcp": {
+   "dir": "mcp/",
+   "windows": [
+    "盘点",
+    "测试",
+    "缺口"
+   ],
+   "write_access": "拒绝所有写类动作"
+  },
+  "commands": {
+   "test_all": "for t in $(find . -name \"test_*.py\"); do python3 \"$t\"; done",
+   "patrol": "python3 kernel/evolution.py patrol",
+   "gate_selftest": "python3 kernel/xuangui_gate.py selftest",
+   "gate_verify": "python3 kernel/xuangui_gate.py verify"
+  }
+ },
+ "docs_assets": [
+  {
+   "id": "docs-hongqiao-rbgs-trace-20261201",
+   "title": "虹桥黑客松《报销保卫战》云端溯源对照表",
+   "kind": "trace-report",
+   "doc": "docs/虹桥报销保卫战-云端溯源对照表-20261201.md",
+   "date": "2026-12-01",
+   "subject": "AI 财务同事：报销保卫战 · 红队引擎（被攻击对象：守账员智能体朏朏）",
+   "public_links": {
+    "repo": "https://github.com/tanbopiao/rbgs-redteam",
+    "demo": "https://www.huodouai.com/competitions/rbgs/index.html"
+   },
+   "trace_layers": [
+    "工程正本",
+    "证据链存档",
+    "线上演示站",
+    "运行时状态",
+    "真值库台账"
+   ],
+   "counts": {
+    "evidence_files": 245,
+    "fixtures": 612,
+    "variants_snapshot": 679,
+    "intercept_variants": 116,
+    "spotcheck_pairs": 32
+   },
+   "summary": "作品从 11-14 报名到 11-30 提报复核的进化时间线与五层落库位置对照；计数口径闭环：夹具 612 条、变体累计 679（11-22 07:56 快照）。",
+   "status": "proposal-pending-gate"
+  }
+ ]
 }
