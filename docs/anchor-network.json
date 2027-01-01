@@ -1,6 +1,6 @@
 {
  "note": "璇玑锚定网络反向名录：已打标准锚的收编仓（ZONGYUAN-ROOT preservation network）。防伪口径：任何声称属璇玑体系的仓，须在本名录或登记册有对应条目。",
- "canonical": "https://aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji",
+ "canonical": "https://aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji-ZONGYUAN-ROOT",
  "mirror": "https://github.com/tanbopiao/xuanji",
  "standard": "docs/anchor-standard.md",
  "anchor_nature": "standards-anchor (preservation network)",

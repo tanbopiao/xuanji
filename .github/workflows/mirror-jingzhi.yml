@@ -28,7 +28,7 @@ jobs:
 
       - name: 镜像推送到鲸智
         run: |
-          git remote add jingzhi "https://ZONGYUANROOT:${{ secrets.JINGZHI_TOKEN }}@aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji.git"
+          git remote add jingzhi "https://ZONGYUANROOT:${{ secrets.JINGZHI_TOKEN }}@aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji-ZONGYUAN-ROOT.git"
           if git push jingzhi main; then
             echo "鲸智镜像同步完成"
           else
