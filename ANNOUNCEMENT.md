@@ -28,7 +28,7 @@
 
 - 代码许可：Apache-2.0
 - 评测数据许可：CC-BY-4.0
-- 信通院主仓：<https://aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji>
+- 信通院主仓：<https://aihub.caict.ac.cn/codes/ZONGYUANROOT/xuanji-ZONGYUAN-ROOT>
 - GitHub 镜像：<https://github.com/tanbopiao/xuanji>
 
 ## 五、边界
